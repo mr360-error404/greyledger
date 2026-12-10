@@ -252,12 +252,12 @@ def record_strip(rows, s):
     due = sorted((r for r in rows if r.get("actual") is None), key=lambda r: r.get("listing_day") or "9999")
     trs = "".join(f"""<tr>
   <td><a class="name" href="?ipo={esc(r['slug'])}" target="_self">{esc(r['name'])}</a><span class="sub">listed {esc(day(r.get('listing_day')))}</span></td>
-  <td data-k="Our rating" class="l">{rating(r['listing']['label'])}</td>
+  <td data-k="Listing-day rating" class="l">{rating(r['listing']['label'])}</td>
   <td data-k="We expected" class="num">{expected(r)}</td>
   <td data-k="It listed at" class="num">{pct(r.get('actual'))}</td>
   <td data-k="Our call" class="l">{call_cell(r)}</td>
 </tr>""" for r in done[:6])
-    table = (f"""<table class="rows"><thead><tr><th>IPO</th><th class="l">Our rating</th><th>We expected</th>
+    table = (f"""<table class="rows"><thead><tr><th>IPO</th><th class="l">Listing-day rating</th><th>We expected</th>
   <th>It listed at</th><th class="l">Our call</th></tr></thead><tbody>{trs}</tbody></table>"""
              if done else '<p class="muted">No IPO in our record has listed yet. The first results appear here on listing day.</p>')
     nxt = ", ".join(f'<a href="?ipo={esc(r["slug"])}" target="_self">{esc(r["name"])}</a> ({esc(day(r.get("listing_day")))})'
@@ -312,6 +312,11 @@ def scoreboard(rows, s, n_live):
 </div></div>"""
 
 
+def horizon_tag(horizon):
+    """Small label next to a rating group, so readers know which rating it is."""
+    return f'<span class="for">for {"listing day" if horizon == "listing" else "holding"}</span>'
+
+
 def home(snap, ledger_summary, bt, ledger_n=0, rows=None):
     ipos = snap.get("ipos", [])
     s = ledger_summary or {}
@@ -337,13 +342,13 @@ def home(snap, ledger_summary, bt, ledger_n=0, rows=None):
   <td data-k="Subscribed" class="num">{num(c.get('subscription'), '{:,.2f}', '×')}</td>
   <td data-k="Expected at listing" class="num">{exp}</td>
   <td data-k="Chance of a gain" class="num">{num(None if p.get('p_positive') is None else p['p_positive'] * 100, '{:.0f}%')}<span class="sub">{('call: ' + call_of(dict(p, call=calls.call_for(p.get('gain_mid'), p.get('p_positive')))).lower()) if p.get('gain_mid') is not None else ''}</span></td>
-  <td data-k="Long term">{rating(c['verdict']['long_term']['label'])}</td>
+  <td data-k="Long-term rating">{rating(c['verdict']['long_term']['label'])}</td>
 </tr>""")
         body.append(f"""<div class="group">
-  <div class="group-title {cls(label)}"><h3>{esc(label)}</h3><span class="count">{len(rows)} IPO{'s' if len(rows) != 1 else ''} · listing-day rating</span></div>
+  <div class="group-title {cls(label)}"><h3>{esc(label)} {horizon_tag('listing')}</h3><span class="count">{len(rows)} IPO{'s' if len(rows) != 1 else ''}</span></div>
   <p class="group-note">{esc(GROUP_NOTE[label])}</p>
   <table class="rows"><thead><tr><th>IPO</th><th>Price</th><th>Grey market</th><th>Subscribed</th>
-  <th>Expected at listing</th><th>Chance of a gain</th><th class="l">Long term</th></tr></thead><tbody>{''.join(trs)}</tbody></table>
+  <th>Expected at listing</th><th>Chance of a gain</th><th class="l">Long-term rating</th></tr></thead><tbody>{''.join(trs)}</tbody></table>
 </div>""")
     if not body:
         body.append('<p class="muted">No IPOs are open or about to list right now. Check back soon, or look one up below.</p>')

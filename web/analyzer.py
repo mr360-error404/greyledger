@@ -1,5 +1,5 @@
 """HTML pieces for the Analyzer page (scan tables, backtest chart, AI and pasted-post results)."""
-from .render import LABELS, cls, day, esc, num, pct, rating, status_line, svg_img
+from .render import LABELS, cls, day, esc, horizon_tag, num, pct, rating, status_line, svg_img
 
 
 def groups_html(ipos, horizon="listing"):
@@ -36,7 +36,7 @@ def groups_html(ipos, horizon="listing"):
                 f'<td data-k="Grey market" class="num">{pct(c.get("gmp_pct"))}</td>'
                 f'<td data-k="Subscribed" class="num">{num(c.get("subscription"), "{:,.2f}", "×")}</td>{tail}</tr>')
         out.append(
-            f'<div class="group"><div class="group-title {cls(label)}"><h3>{esc(label)}</h3>'
+            f'<div class="group"><div class="group-title {cls(label)}"><h3>{esc(label)} {horizon_tag(key)}</h3>'
             f'<span class="count">{len(rows)} IPO{"s" if len(rows) != 1 else ""}</span></div>'
             f'<table class="rows"><thead><tr><th>IPO</th><th>Score</th><th>Grey market</th><th>Subscribed</th>{th}</tr></thead>'
             f'<tbody>{"".join(trs)}</tbody></table></div>')
@@ -71,7 +71,7 @@ def past_groups(rows, horizon="listing", per_group=40):
         more = (f'<p class="note">Showing the latest {per_group} of {len(rs)}. Search or pick a year to narrow down.</p>'
                 if len(rs) > per_group else "")
         out.append(
-            f'<div class="group"><div class="group-title {cls(label)}"><h3>{esc(label)}</h3>'
+            f'<div class="group"><div class="group-title {cls(label)}"><h3>{esc(label)} {horizon_tag(horizon)}</h3>'
             f'<span class="count">{len(rs)} IPOs{esc(win)}</span></div>'
             f'<table class="rows"><thead><tr><th>IPO</th><th>Score</th><th>Grey market</th><th>Listing gain</th>'
             f'<th>Return to date</th><th>vs its quarter</th></tr></thead><tbody>{trs}</tbody></table>{more}</div>')
