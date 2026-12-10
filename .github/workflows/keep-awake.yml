@@ -1,0 +1,39 @@
+# Streamlit Community Cloud puts the site to sleep after a stretch with no visitors, and a sleeping site
+# shows a "wake it back up" page instead of Greyledger. This opens the site in a headless browser every few
+# hours (and presses the wake-up button if the site is asleep), so visitors always find it running.
+name: Keep the website awake
+
+on:
+  schedule:
+    - cron: "15 */5 * * *"   # every 5 hours
+  workflow_dispatch:         # "Run workflow" button on the Actions tab
+
+jobs:
+  wake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+
+      - name: Visit the site and wake it if asleep
+        shell: python
+        run: |
+          from playwright.sync_api import sync_playwright
+
+          URL = "https://greyledger.streamlit.app/"
+          with sync_playwright() as p:
+              page = p.chromium.launch().new_page()
+              page.goto(URL, timeout=90_000)
+              page.wait_for_timeout(8_000)
+              button = page.get_by_role("button", name="Yes, get this app back up!")
+              if button.count():
+                  print("Site was asleep: waking it up.")
+                  button.click()
+                  page.wait_for_timeout(90_000)  # give it time to start
+              else:
+                  print("Site was already awake.")
+              print("Page title:", page.title())
