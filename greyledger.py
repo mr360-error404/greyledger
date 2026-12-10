@@ -60,7 +60,7 @@ def mtime(path):
     return os.path.getmtime(path) if os.path.exists(path) else 0
 
 
-LIVE_SNAPSHOT = "https://raw.githubusercontent.com/mr360-error404/ipo-analyzer/main/data/site_snapshot.json"
+LIVE_SNAPSHOT = "https://raw.githubusercontent.com/mr360-error404/greyledger/main/data/site_snapshot.json"
 
 
 @st.cache_data(ttl=600, show_spinner=False)

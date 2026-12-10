@@ -20,8 +20,8 @@ from datetime import datetime
 from ipo.ledger import IST
 from web import render, snapshot
 
-SITE = "https://mr360-error404.github.io/ipo-analyzer/"
-BASE = "/ipo-analyzer/"
+SITE = "https://mr360-error404.github.io/greyledger/"
+BASE = "/greyledger/"
 APP = "https://greyledger.streamlit.app/"
 GOOGLE_VERIFY = "WZqvr6_cTgsd3713iMmFqVBd_LitzwCsPQo2H5nijow"  # Google Search Console ownership (not a secret)
 ARCHIVE = os.path.join(os.path.dirname(snapshot.SNAPSHOT), "ipo_archive.json")

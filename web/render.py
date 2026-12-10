@@ -7,7 +7,7 @@ from datetime import datetime
 
 from ipo import calls
 
-REPO = "https://github.com/mr360-error404/ipo-analyzer"
+REPO = "https://github.com/mr360-error404/greyledger"
 LABELS = ["Good", "Moderate", "Risky", "Avoid"]
 PLATFORM = {"youtube": "YouTube", "x": "X", "instagram": "Instagram", "reddit": "Reddit", "news": "News"}
 GROUP_NOTE = {
