@@ -22,28 +22,28 @@ st.set_page_config(page_title="Greyledger · IPO calls, timestamped before listi
 st.html("""<style>
 header[data-testid="stHeader"], [data-testid="stToolbar"], [data-testid="stDecoration"], footer:not(.gl footer),
 [data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"], [data-testid="stStatusWidget"] { display: none !important; }
-.stApp { background: #faf8f3; }
+.stApp { background: #ffffff; }
 .block-container { padding: 0 !important; max-width: 100% !important; }
 [data-testid="stVerticalBlock"] { gap: 0 !important; }
 [data-testid="stElementContainer"]:has(> .stHtml) { margin: 0 !important; }
 .st-key-lookup, .st-key-tool, .st-key-extras, .st-key-ctl, .st-key-switch { max-width: 1080px; margin-left: auto !important; margin-right: auto !important; padding: 0 24px; box-sizing: border-box; }
 .st-key-lookup, .st-key-tool, .st-key-extras, .st-key-ctl { margin-bottom: 14px !important; }
-[class*="st-key-"] label, [class*="st-key-"] p, [class*="st-key-"] .stMarkdown { font-family: "IBM Plex Sans", "Segoe UI", sans-serif; color: #17150f; }
+[class*="st-key-"] label, [class*="st-key-"] p, [class*="st-key-"] .stMarkdown { font-family: "Archivo", Arial, sans-serif; color: #111111; }
 [class*="st-key-"] [data-baseweb="select"] > div, [class*="st-key-"] input, [class*="st-key-"] textarea {
-  background: #fff !important; border-radius: 2px !important; border-color: #cfc8b8 !important; color: #17150f; }
+  background: #fff !important; border-radius: 0 !important; border-color: #111111 !important; color: #111111; }
 [class*="st-key-"] button[kind="primary"], [class*="st-key-"] button[kind="secondary"] {
-  border-radius: 2px; border: 1px solid #17150f; background: #17150f; color: #faf8f3; font-weight: 500; }
-[class*="st-key-"] button[kind="primary"]:hover, [class*="st-key-"] button[kind="secondary"]:hover { background: #47433a; color: #faf8f3; border-color: #47433a; }
+  border-radius: 0; border: 1px solid #111111; background: #111111; color: #ffffff; font-weight: 500; }
+[class*="st-key-"] button[kind="primary"]:hover, [class*="st-key-"] button[kind="secondary"]:hover { background: #3a3a3a; color: #ffffff; border-color: #3a3a3a; }
 [class*="st-key-"] button p { color: inherit !important; }
-[class*="st-key-"] button:disabled { background: #e2ddd0; border-color: #e2ddd0; color: #847f72; }
+[class*="st-key-"] button:disabled { background: #dcdcd6; border-color: #dcdcd6; color: #6e6e69; }
 /* section switcher styled as underlined tabs */
 .st-key-switch [data-testid="stSegmentedControl"] button, .st-key-switch [data-baseweb="button-group"] button {
-  border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; color: #47433a;
-  font: 500 15px "IBM Plex Sans", sans-serif; padding: 10px 4px; margin-right: 22px; }
+  border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; color: #3a3a3a;
+  font: 500 15px "Archivo", Arial, sans-serif; padding: 10px 4px; margin-right: 22px; }
 .st-key-switch button[aria-checked="true"], .st-key-switch button[aria-pressed="true"], .st-key-switch button[kind="segmented_controlActive"] {
-  color: #17150f; border-bottom-color: #17150f; background: transparent; }
-.st-key-switch { border-bottom: 1px solid #e2ddd0; }
-[class*="st-key-"] details { border: 1px solid #cfc8b8; border-radius: 2px; background: #fff; }
+  color: #111111; border-bottom-color: #111111; background: transparent; }
+.st-key-switch { border-bottom: 1px solid #dcdcd6; }
+[class*="st-key-"] details { border: 1px solid #111111; border-radius: 0; background: #fff; }
 [class*="st-key-"] [data-testid="stCheckbox"] span, [class*="st-key-"] [role="radiogroup"] label p { font-size: 14px; }
 @media (max-width: 760px) { .st-key-lookup, .st-key-tool, .st-key-extras, .st-key-ctl, .st-key-switch { padding: 0 16px; } }
 </style>""")

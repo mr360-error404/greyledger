@@ -34,8 +34,8 @@ def _scoped(css):
 
 
 CSS = _scoped(open(os.path.join(os.path.dirname(__file__), "style.css"), encoding="utf-8").read())
-FONTS = ("@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&"
-         "family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap');")
+FONTS = ("@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&"
+         "family=Spline+Sans+Mono:wght@400;500;600;700&display=swap');")
 esc = html.escape
 
 
@@ -137,13 +137,13 @@ def line_chart(points, w=520, h=170, unit="%"):
     y = lambda v: pad_t + (hi - v) * (h - pad_t - pad_b) / (hi - lo)
     path = " ".join(f"{'M' if i == 0 else 'L'}{x(i):.1f},{y(v):.1f}" for i, v in enumerate(vals))
     ticks = sorted({round(lo), round(hi), 0})
-    grid = "".join(f'<line x1="{pad_l}" x2="{w - pad_r}" y1="{y(t):.1f}" y2="{y(t):.1f}" stroke="#e2ddd0"/>'
+    grid = "".join(f'<line x1="{pad_l}" x2="{w - pad_r}" y1="{y(t):.1f}" y2="{y(t):.1f}" stroke="#dcdcd6"/>'
                    f'<text x="{pad_l - 6}" y="{y(t) + 4:.1f}" text-anchor="end">{t:g}{unit}</text>' for t in ticks)
-    last = f'<circle cx="{x(len(vals) - 1):.1f}" cy="{y(vals[-1]):.1f}" r="3.5" fill="#17150f"/>'
+    last = f'<circle cx="{x(len(vals) - 1):.1f}" cy="{y(vals[-1]):.1f}" r="3.5" fill="#111111"/>'
     labels = (f'<text x="{x(0):.1f}" y="{h - 6}" text-anchor="start">{esc(points[0][0])}</text>'
               f'<text x="{x(len(vals) - 1):.1f}" y="{h - 6}" text-anchor="end">{esc(points[-1][0])}</text>')
     return svg_img(w, h, "Grey market premium over time",
-                   f'{grid}<path d="{path}" fill="none" stroke="#17150f" stroke-width="2"/>{last}{labels}')
+                   f'{grid}<path d="{path}" fill="none" stroke="#111111" stroke-width="2"/>{last}{labels}')
 
 
 def calibration_chart(cal, w=520, h=230, said="Model said", happened="Actually happened"):
@@ -154,24 +154,24 @@ def calibration_chart(cal, w=520, h=230, said="Model said", happened="Actually h
     pw, ph = w - pad_l - pad_r, h - pad_t - pad_b
     X = lambda p: pad_l + p / 100 * pw
     Y = lambda p: pad_t + (100 - p) / 100 * ph
-    g = "".join(f'<line x1="{pad_l}" x2="{w - pad_r}" y1="{Y(t)}" y2="{Y(t)}" stroke="#e2ddd0"/>'
+    g = "".join(f'<line x1="{pad_l}" x2="{w - pad_r}" y1="{Y(t)}" y2="{Y(t)}" stroke="#dcdcd6"/>'
                 f'<text x="{pad_l - 6}" y="{Y(t) + 4}" text-anchor="end">{t}%</text>' for t in (0, 25, 50, 75, 100))
     pts = []
     for c in cal:
         a, b = (int(s.rstrip("%")) for s in c["range"].split("-"))
         mid = (a + min(b, 100)) / 2
         pts.append((mid, c["actual"], c["n"], c["range"]))
-    dots = "".join(f'<circle cx="{X(m):.1f}" cy="{Y(a):.1f}" r="{3 + min(n, 60) ** 0.5:.1f}" fill="#17150f" opacity=".85"/>'
+    dots = "".join(f'<circle cx="{X(m):.1f}" cy="{Y(a):.1f}" r="{3 + min(n, 60) ** 0.5:.1f}" fill="#111111" opacity=".85"/>'
                    f'<text x="{X(m):.1f}" y="{h - 18}" text-anchor="middle">{esc(r)}</text>' for m, a, n, r in pts)
     return svg_img(w, h, "Calibration: predicted chance against how often it happened",
-                   f'{g}<line x1="{X(0)}" y1="{Y(0)}" x2="{X(100)}" y2="{Y(100)}" stroke="#847f72" stroke-dasharray="4 4"/>'
+                   f'{g}<line x1="{X(0)}" y1="{Y(0)}" x2="{X(100)}" y2="{Y(100)}" stroke="#6e6e69" stroke-dasharray="4 4"/>'
                    f'{dots}<text x="{w - pad_r}" y="{h - 2}" text-anchor="end">{esc(said)} → bubble size = number of IPOs</text>')
 
 
 def svg_img(w, h, alt, inner):
     """Charts go in as <img> data URLs: Streamlit's HTML sanitiser strips inline <svg>, but keeps images."""
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">'
-           f'<style>text{{font:11px "IBM Plex Sans","Segoe UI",sans-serif;fill:#847f72}}</style>{inner}</svg>')
+           f'<style>text{{font:11px "Spline Sans Mono",monospace;fill:#6e6e69}}</style>{inner}</svg>')
     return f'<img class="chart" alt="{esc(alt)}" src="data:image/svg+xml;base64,{base64.b64encode(svg.encode()).decode()}">'
 
 
@@ -186,7 +186,7 @@ def top(active="", built=None):
     stamp = f"Updated {when(built)}" if built else ""
     return f"""<style>{FONTS}{CSS}</style>
 <header class="mast"><div class="wrap">
-  <a class="brand" href="?" target="_self">Greyledger<small>IPO calls, timestamped before listing</small></a>
+  <a class="brand" href="?" target="_self">Greyledger<small>IPO calls, logged before listing</small></a>
   <nav>{nav}</nav>
 </div></header>
 <div class="dateline"><div class="wrap"><span>Indian mainboard &amp; SME IPOs · research project, not investment advice</span><span>{stamp}</span></div></div>"""
@@ -235,7 +235,7 @@ def call_cell(r):
     verdict = "" if mark is None else ('<span class="ok">Right</span>' if mark else '<span class="bad">Wrong</span>')
     if not c:
         return unchecked(r)
-    return f'{c}{" · " + verdict if verdict else ""}'
+    return f'<span>{c}{" · " + verdict if verdict else ""}</span>'
 
 
 def unchecked(r):
@@ -270,27 +270,52 @@ def record_strip(rows, s):
 </section></div>"""
 
 
+def scoreboard(rows, s, n_live):
+    """Home-page headline: a cricket-style board of every call that has been checked, oldest first."""
+    done = sorted((r for r in rows if r.get("actual") is not None), key=lambda r: (r.get("listing_day") or "", r["name"]))
+    due = sorted((r for r in rows if r.get("actual") is None and r.get("listing_day")), key=lambda r: r["listing_day"])
+    right = sum(1 for r in done if r.get("direction_ok") is True)
+    wrong = sum(1 for r in done if r.get("direction_ok") is False)
+    unchecked_n = len(done) - right - wrong
+
+    def ball(r):
+        ok = r.get("direction_ok")
+        kind = "right" if ok is True else "wrong" if ok is False else "none"
+        word = {"right": "right", "wrong": "wrong", "none": "not checked (no grey market price)"}[kind]
+        tip = f"{r['name']}, listed {day(r.get('listing_day'))}: {call_of(r['model']) or 'no call'}, {word}"
+        return f'<span class="ball {kind}" title="{esc(tip)}"></span>'
+
+    balls = "".join(ball(r) for r in done) + "".join(
+        f'<span class="ball next" title="{esc(r["name"] + ", lists " + day(r.get("listing_day")))}"></span>' for r in due[:8])
+    inside = s.get("range_hit") or (None, 0)
+    rate = f"{right / (right + wrong) * 100:.0f}%" if right + wrong else "—"
+    nxt = due[0] if due else None
+    nxt_txt = f'Next result: <b>{esc(nxt["name"])}</b>, {esc(day(nxt["listing_day"]))}' if nxt else "No listing due yet"
+    return f"""<div class="wrap"><div class="board-wrap">
+  <div>
+    <h1>Every Indian IPO, called before it lists. Then scored.</h1>
+    <p class="lede">Each call is saved with the time, before 09:00 IST on listing day, in a record that can't be
+    edited later. When the IPO lists, the real result goes next to it. Wrong calls stay up too.</p>
+    <span class="stamp"><b>Logged before listing</b>{len(rows)} IPOs on record · {n_live} live now</span>
+  </div>
+  <div class="board">
+    <div class="board-title"><span>Scoreboard · listing-day calls</span><span>{rate} right</span></div>
+    <div class="tally">
+      <div><div class="d">{right}</div><div class="l">Right</div></div>
+      <div><div class="d">{wrong}</div><div class="l">Wrong</div></div>
+      <div><div class="d">{unchecked_n}</div><div class="l">Not checked</div></div>
+    </div>
+    <div class="balls">{balls}</div>
+    <div class="key"><i style="background:#2fbf6b"></i>right<i style="background:#e5483f"></i>wrong<i style="border:1.5px solid #6a6a64"></i>no grey market price<i style="border:1.5px dashed #6a6a64"></i>coming up</div>
+    <div class="board-foot"><span>{nxt_txt}</span><span>Inside predicted range: <b>{"—" if inside[0] is None else f"{inside[0]:.0f}%"}</b></span></div>
+  </div>
+</div></div>"""
+
+
 def home(snap, ledger_summary, bt, ledger_n=0, rows=None):
     ipos = snap.get("ipos", [])
     s = ledger_summary or {}
-    fmt = lambda v: "—" if not v or v[0] is None else f"{v[0]:.0f}%"
-    direction, inside = s.get("direction", (None, 0)), s.get("range_hit", (None, 0))
-    stats = [
-        (s.get("scored", 0), f"results checked so far (of {s.get('n', 0)} saved)"),
-        (fmt(direction), f"calls right: up, down or flat ({direction[1]} checked)"),
-        (fmt(inside), f"landed inside our predicted range ({inside[1]} checked)"),
-        (len(ipos), "IPOs being rated right now"),
-    ]
-    out = [f"""<div class="wrap hero">
-  <div class="kicker">A public IPO track record</div>
-  <h1>We rate IPOs before they list, then show how it turned out.</h1>
-  <p class="lede">Anyone can say an IPO looked good after it listed. Greyledger saves its rating, with the date,
-  before the IPO lists, and then publishes the real result next to it, right or wrong. Every upcoming Indian IPO
-  gets a rating for listing day and one for holding longer, based on the grey market price, subscription,
-  financials, and what news and YouTube are saying.</p>
-</div>
-<div class="wrap"><div class="stats">{''.join(f'<div class="stat"><div class="v">{v}</div><div class="k">{esc(k)}</div></div>' for v, k in stats)}</div></div>
-{record_strip(rows or [], s)}"""]
+    out = [scoreboard(rows or [], s, len(ipos)) + record_strip(rows or [], s)]
     groups = {}
     for c in ipos:
         groups.setdefault(c["verdict"]["listing"]["label"], []).append(c)
@@ -460,7 +485,7 @@ def track(rows, s, chain, board, senttest):
              (fmt(s["direction"]), f"calls right: up, down or flat ({s['direction'][1]} checked)"),
              (fmt(s["range_hit"]), f"landed inside our predicted range ({s['range_hit'][1]} checked)")]
     trs = "".join(f"""<tr>
-  <td><a class="name" href="?ipo={esc(r['slug'])}" target="_self">{esc(r['name'])}</a>{' <span class="tag">SME</span>' if r.get('sme') else ''}<span class="sub">logged {esc(when(r['logged_at']))}</span></td>
+  <td><a class="name" href="?ipo={esc(r['slug'])}" target="_self">{esc(r['name'])}</a>{' <span class="tag">SME</span>' if r.get('sme') else ''}<span class="sub logged">logged {esc(when(r['logged_at']))}</span></td>
   <td data-k="Lists on">{esc(day(r.get('listing_day')))}</td>
   <td data-k="Rating" class="l">{rating(r['listing']['label'])}</td>
   <td data-k="Expected" class="num">{expected(r)}</td>

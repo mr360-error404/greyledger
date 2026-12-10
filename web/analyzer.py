@@ -92,10 +92,10 @@ def scatter_chart(rows, w=720, h=300):
     X = lambda v: pl + v / 100 * (w - pl - pr)
     Y = lambda v: pt + (hi - max(lo, min(hi, v))) / (hi - lo) * (h - pt - pb)
     grid = "".join(
-        f'<line x1="{pl}" x2="{w - pr}" y1="{Y(t):.1f}" y2="{Y(t):.1f}" stroke="{"#17150f" if t == 0 else "#e2ddd0"}"/>'
+        f'<line x1="{pl}" x2="{w - pr}" y1="{Y(t):.1f}" y2="{Y(t):.1f}" stroke="{"#111111" if t == 0 else "#dcdcd6"}"/>'
         f'<text x="{pl - 6}" y="{Y(t) + 4:.1f}" text-anchor="end">{t:+d}%</text>' for t in (-40, 0, 40, 80, 120))
     xs = "".join(f'<text x="{X(t):.1f}" y="{h - 16}" text-anchor="middle">{t}</text>' for t in (0, 25, 50, 75, 100))
-    dots = "".join(f'<circle cx="{X(s):.1f}" cy="{Y(g):.1f}" r="3.2" fill="{COLORS.get(lbl, "#847f72")}" fill-opacity=".62"/>'
+    dots = "".join(f'<circle cx="{X(s):.1f}" cy="{Y(g):.1f}" r="3.2" fill="{COLORS.get(lbl, "#6e6e69")}" fill-opacity=".62"/>'
                    for s, g, lbl in pts)
     return svg_img(w, h, "Listing score against actual listing gain, one dot per past IPO",
                    f'{grid}{xs}{dots}<text x="{w - pr}" y="{h - 2}" text-anchor="end">'
