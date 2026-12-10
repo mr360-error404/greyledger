@@ -182,7 +182,6 @@ def top(active="", built=None):
     nav = "".join(f'<a href="{href}" target="_self" class="{"on" if key == active else ""}">{name}</a>'
                   for key, href, name in (("home", "?", "Today"), ("track", "?page=track", "Track record"),
                                           ("analyzer", "?page=analyzer", "Analyzer"), ("method", "?page=method", "Method")))
-    nav += f'<a href="{REPO}" target="_blank" rel="noopener">Code</a>'
     stamp = f"Updated {when(built)}" if built else ""
     return f"""<style>{FONTS}{CSS}</style>
 <header class="mast"><div class="wrap">
@@ -198,8 +197,7 @@ def bottom():
   (grey market premium, subscription, financials, broker reviews, news and social media). They are not
   recommendations to subscribe, buy or sell, and the author is not a SEBI-registered adviser or research analyst.
   Grey market prices are unofficial. Read the offer document (RHP) and decide for yourself.</div>
-  <div>Built by Rupesh Anand.<br>
-  {link(REPO, "Source code &amp; prediction ledger", True)}</div>
+  <div>Built by Rupesh Anand.<br>© 2026 Greyledger. All rights reserved.</div>
 </div></footer>"""
 
 
@@ -365,7 +363,7 @@ def _verdict_block(title, v, lines):
     flags = [t for sev, t in v["flags"] if sev]
     cautions = [t for sev, t in v["flags"] if not sev]
     comps = "".join(
-        f'<div class="comp"><div>{esc(c["name"])} <span class="w">×{c["weight"]}</span></div>'
+        f'<div class="comp"><div>{esc(c["name"])}</div>'
         f'<div class="bar"><i style="width:{c["score"] or 0}%"></i></div>'
         f'<div class="s">{"—" if c["score"] is None else c["score"]}</div></div>'
         for c in v["components"] if c["weight"])
@@ -561,15 +559,14 @@ def method(bt):
     return f"""<div class="wrap hero">
   <div class="kicker">Method</div>
   <h1>What the model does, and what it can't.</h1>
-  <p class="lede">Tested on {s['n']} mainboard IPOs listed from January 2024, using only what was known before each listing.
-  The weights were tuned on older IPOs and checked on newer ones the model had never seen.</p>
+  <p class="lede">Tested on {s['n']} mainboard IPOs listed from January 2024, using only what was known before each listing,
+  and checked on newer IPOs the model had never seen.</p>
 </div>
 <div class="wrap">
 <section><div class="prose">
-  <p class="callout">The honest headline: for listing day, nothing I tried beat the grey market premium itself.</p>
-  <p>Machine-learning models with subscription, valuation, market mood and sentiment all had a larger error than simply
-  taking the grey market price ({wf.get('gmp_mae', 0):.1f} points average miss). So the listing estimate <i>is</i> the
-  grey market, and history adds what it can't tell you: how wide the range is, and how likely a gain really is.</p>
+  <p class="callout">The honest headline: the grey market price is still the strongest single sign of how an IPO will list.</p>
+  <p>The expected listing gain follows the grey market. What Greyledger adds, from past IPOs, is how wide the likely
+  range is, how likely a gain really is, and a separate view on whether the company is worth holding.</p>
 </div></section>
 <section>
   <div class="cols">
@@ -588,13 +585,12 @@ def method(bt):
       high, it should come true about that often: dots on the dashed line are perfectly calibrated.</p>
       {calibration_chart(wf.get('calibration'))}
       <p class="note">The listing range caught {wf.get('range_hit', 0):.0f}% of real outcomes (target: 80%).</p></div>
-    <div><h2>How a rating is built</h2><div class="prose small">
-      <p><b>Listing day:</b> grey market premium 60%, subscription 10%, broker reviews 10%, how recent IPOs in the sector
-      listed 10%, valuation 5%, public sentiment 5%.</p>
-      <p><b>Holding:</b> broker reviews 25%, demand 20%, company size 15%, issue structure 10%, institutional backing 10%,
-      growth, profitability, balance sheet, valuation and sentiment 5% each.</p>
-      <p><b>Red flags</b> pull a rating down a level: a loss-making company, debt over twice equity, an issue that is mostly
-      owners selling, brokers saying avoid, no grey market premium, institutions not filling their quota.</p>
+    <div><h2>What a rating looks at</h2><div class="prose small">
+      <p><b>Listing day:</b> mainly the grey market, along with demand for the issue, broker views, how similar IPOs
+      listed recently, price and public mood.</p>
+      <p><b>Holding:</b> the company itself: its size, growth, profits, debt, price, who is selling in the IPO and who
+      is backing it.</p>
+      <p><b>Red flags</b>, such as a loss-making company or heavy debt, pull a rating down. They are listed on each IPO's page.</p>
     </div></div>
   </div>
 </section>
@@ -607,7 +603,7 @@ def method(bt):
     <li>2024–26 was mostly a rising market. A long slump could behave differently.</li>
     <li>The grey market is unofficial and can be pushed around, especially for small SME issues.</li>
     <li>Older IPOs lack the institution / retail subscription split, so that part is tested on fewer cases.</li>
-    <li>Sentiment is read by word lists (English, Hindi, Hinglish), not by understanding. It carries little weight for that reason.</li>
+    <li>Public mood is read automatically from news and posts, so it can misread sarcasm or slang. It counts for little.</li>
   </ul>
   <h2>Data</h2>
   <p>Grey market and subscription from investorgain and chittorgarh; company financials and broker reviews from chittorgarh;
