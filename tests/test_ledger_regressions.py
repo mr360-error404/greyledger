@@ -4,7 +4,7 @@ from unittest.mock import Mock, patch
 
 import numpy as np
 
-from ipo import ledger, model
+from ipo import calls, ledger, model
 from web import render
 
 
@@ -93,6 +93,31 @@ class PredictionTests(unittest.TestCase):
         self.assertIn("Moderate", html)
         self.assertIn("Risky", html)
         self.assertNotIn("+0.0%", html)
+
+
+class CallTests(unittest.TestCase):
+    def test_call_from_prediction(self):
+        self.assertEqual(calls.call_for(0.5, 0.46), "flat")
+        self.assertEqual(calls.call_for(-1.9, 0.40), "flat")
+        self.assertEqual(calls.call_for(2.0, 0.53), "up")
+        self.assertEqual(calls.call_for(9.4, 0.73), "up")
+        self.assertEqual(calls.call_for(-3.0, 0.30), "down")
+        self.assertIsNone(calls.call_for(None, None))
+
+    def test_flat_call_scoring(self):
+        flat = dict(call="flat", p_positive=0.46)
+        self.assertTrue(calls.call_right(flat, 0.52))
+        self.assertTrue(calls.call_right(flat, -2.0))
+        self.assertFalse(calls.call_right(flat, 6.0))
+        self.assertTrue(calls.call_right(dict(call="up", p_positive=0.7), 0.1))
+        self.assertFalse(calls.call_right(dict(call="up", p_positive=0.7), 0.0))
+        self.assertTrue(calls.call_right(dict(call="down", p_positive=0.3), 0.0))
+
+    def test_old_entries_keep_the_original_rule(self):
+        # Foodlink, logged before calls were stored: chance 46%, listed +0.52% -> still a miss
+        self.assertFalse(calls.call_right(dict(p_positive=0.457), 0.52))
+        self.assertTrue(calls.call_right(dict(p_positive=0.64), 2.21))
+        self.assertIsNone(calls.call_right(dict(p_positive=None), 0.9))
 
 
 if __name__ == "__main__":

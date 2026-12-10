@@ -5,6 +5,8 @@ import os
 import re
 from datetime import datetime
 
+from ipo import calls
+
 REPO = "https://github.com/mr360-error404/ipo-analyzer"
 LABELS = ["Good", "Moderate", "Risky", "Avoid"]
 PLATFORM = {"youtube": "YouTube", "x": "X", "instagram": "Instagram", "reddit": "Reddit", "news": "News"}
@@ -218,6 +220,24 @@ def expected(r):
     return pct(mid) if mid is not None else '<span class="muted small">no grey market price</span>'
 
 
+def call_of(m):
+    """The listing-day call as words: the stored call, or for older entries the original up/down rule."""
+    c = m.get("call")
+    if c is None and m.get("p_positive") is not None:
+        c = "up" if m["p_positive"] >= 0.5 else "down"
+    return {"up": "Up", "down": "Down", "flat": "Flat"}.get(c, "")
+
+
+def call_cell(r):
+    """'Up · Right' style cell for the results tables."""
+    c = call_of(r["model"])
+    mark = r.get("direction_ok")
+    verdict = "" if mark is None else ('<span class="ok">Right</span>' if mark else '<span class="bad">Wrong</span>')
+    if not c:
+        return unchecked(r)
+    return f'{c}{" · " + verdict if verdict else ""}'
+
+
 def unchecked(r):
     """Shown in the right/wrong columns when an IPO listed but had no estimate to check."""
     return ('<span class="muted small">not checked</span>'
@@ -235,10 +255,10 @@ def record_strip(rows, s):
   <td data-k="Our rating" class="l">{rating(r['listing']['label'])}</td>
   <td data-k="We expected" class="num">{expected(r)}</td>
   <td data-k="It listed at" class="num">{pct(r.get('actual'))}</td>
-  <td data-k="Direction" class="l">{mark(r.get('direction_ok')) or unchecked(r)}</td>
+  <td data-k="Our call" class="l">{call_cell(r)}</td>
 </tr>""" for r in done[:6])
     table = (f"""<table class="rows"><thead><tr><th>IPO</th><th class="l">Our rating</th><th>We expected</th>
-  <th>It listed at</th><th class="l">Direction</th></tr></thead><tbody>{trs}</tbody></table>"""
+  <th>It listed at</th><th class="l">Our call</th></tr></thead><tbody>{trs}</tbody></table>"""
              if done else '<p class="muted">No IPO in our record has listed yet. The first results appear here on listing day.</p>')
     nxt = ", ".join(f'<a href="?ipo={esc(r["slug"])}" target="_self">{esc(r["name"])}</a> ({esc(day(r.get("listing_day")))})'
                     for r in due[:4])
@@ -257,7 +277,7 @@ def home(snap, ledger_summary, bt, ledger_n=0, rows=None):
     direction, inside = s.get("direction", (None, 0)), s.get("range_hit", (None, 0))
     stats = [
         (s.get("scored", 0), f"results checked so far (of {s.get('n', 0)} saved)"),
-        (fmt(direction), f"called in the right direction ({direction[1]} checked)"),
+        (fmt(direction), f"calls right: up, down or flat ({direction[1]} checked)"),
         (fmt(inside), f"landed inside our predicted range ({inside[1]} checked)"),
         (len(ipos), "IPOs being rated right now"),
     ]
@@ -291,7 +311,7 @@ def home(snap, ledger_summary, bt, ledger_n=0, rows=None):
   <td data-k="Grey market" class="num">{pct(c.get('gmp_pct'))}</td>
   <td data-k="Subscribed" class="num">{num(c.get('subscription'), '{:,.2f}', '×')}</td>
   <td data-k="Expected at listing" class="num">{exp}</td>
-  <td data-k="Chance of a gain" class="num">{num(None if p.get('p_positive') is None else p['p_positive'] * 100, '{:.0f}%')}</td>
+  <td data-k="Chance of a gain" class="num">{num(None if p.get('p_positive') is None else p['p_positive'] * 100, '{:.0f}%')}<span class="sub">{('call: ' + call_of(dict(p, call=calls.call_for(p.get('gain_mid'), p.get('p_positive')))).lower()) if p.get('gain_mid') is not None else ''}</span></td>
   <td data-k="Long term">{rating(c['verdict']['long_term']['label'])}</td>
 </tr>""")
         body.append(f"""<div class="group">
@@ -437,7 +457,7 @@ def track(rows, s, chain, board, senttest):
     mark = lambda x: "" if x is None else ('<span class="ok">Yes</span>' if x else '<span class="bad">No</span>')
     fmt = lambda v: "—" if v[0] is None else f"{v[0]:.0f}%"
     stats = [(s["n"], "IPOs in our saved record"), (s["scored"], "results checked"),
-             (fmt(s["direction"]), f"called in the right direction ({s['direction'][1]} checked)"),
+             (fmt(s["direction"]), f"calls right: up, down or flat ({s['direction'][1]} checked)"),
              (fmt(s["range_hit"]), f"landed inside our predicted range ({s['range_hit'][1]} checked)")]
     trs = "".join(f"""<tr>
   <td><a class="name" href="?ipo={esc(r['slug'])}" target="_self">{esc(r['name'])}</a>{' <span class="tag">SME</span>' if r.get('sme') else ''}<span class="sub">logged {esc(when(r['logged_at']))}</span></td>
@@ -447,7 +467,7 @@ def track(rows, s, chain, board, senttest):
   <td data-k="Chance of gain" class="num">{num(None if r['model'].get('p_positive') is None else r['model']['p_positive'] * 100, '{:.0f}%')}</td>
   <td data-k="Actual" class="num">{pct(r.get('actual')) if r.get('actual') is not None else '<span class="muted">waiting</span>'}</td>
   <td data-k="In range">{mark(r.get('inside')) or unchecked(r)}</td>
-  <td data-k="Direction">{mark(r.get('direction_ok')) or unchecked(r)}</td>
+  <td data-k="Our call">{call_cell(r) if r.get('actual') is not None else call_of(r['model'])}</td>
 </tr>""" for r in reversed(rows))
     chain_txt = (f"All {n} saved calls were checked: none was edited or removed." if ok
                  else f"The check failed at saved call {bad}: the file was changed by hand.")
@@ -472,7 +492,7 @@ def track(rows, s, chain, board, senttest):
 <div class="wrap"><div class="stats">{''.join(f'<div class="stat"><div class="v">{v}</div><div class="k">{esc(k)}</div></div>' for v, k in stats)}</div></div>
 <div class="wrap"><section>
   <div class="sec-head"><h2>Every call on record</h2><span class="muted small">Only the last rating saved before 09:00 IST on listing day counts.</span></div>
-  <table class="rows"><thead><tr><th>IPO</th><th class="l">Lists</th><th class="l">Rating</th><th>Expected</th><th>Chance of gain</th><th>Actual</th><th class="l">In range</th><th class="l">Direction</th></tr></thead><tbody>{trs}</tbody></table>
+  <table class="rows"><thead><tr><th>IPO</th><th class="l">Lists</th><th class="l">Rating</th><th>Expected</th><th>Chance of gain</th><th>Actual</th><th class="l">In range</th><th class="l">Our call</th></tr></thead><tbody>{trs}</tbody></table>
   <p class="note" style="margin-top:14px">A few results prove little. Judge this record after 20 to 30 listings.</p>
 </section>
 <section>
@@ -551,6 +571,9 @@ def method(bt):
 <section><div class="prose">
   <h2>Limits</h2>
   <ul>
+    <li><b>Up, down or flat.</b> From 10 December 2026, when the grey market expects less than 2% either way, the call is
+    "flat", and it counts as right if the IPO lists within 2% of its issue price. Before that date every call was up or
+    down, and those results are scored by the old rule, unchanged.</li>
     <li>2024–26 was mostly a rising market. A long slump could behave differently.</li>
     <li>The grey market is unofficial and can be pushed around, especially for small SME issues.</li>
     <li>Older IPOs lack the institution / retail subscription split, so that part is tested on fewer cases.</li>

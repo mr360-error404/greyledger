@@ -18,7 +18,7 @@ import os
 import sys
 from datetime import date, datetime, timedelta, timezone
 
-from . import backtest, market, pipeline, sentiment, social
+from . import backtest, calls, market, pipeline, sentiment, social
 
 IST = timezone(timedelta(hours=5, minutes=30))
 LEDGER = os.path.join(os.path.dirname(backtest.DATA), "ledger.jsonl")
@@ -128,7 +128,8 @@ def record(res, now=None):
         long_term=dict(label=sc["long_term"]["label"], score=sc["long_term"]["score"]),
         flags=sorted({t for k in ("listing", "long_term") for _, t in sc[k]["flags"]}),
         model=dict(gain_mid=_r(p.get("gain_mid")), gain_low=_r(p.get("gain_low")), gain_high=_r(p.get("gain_high")),
-                   p_positive=_r(p.get("p_positive"), 3), p_beat=_r(p.get("p_beat"), 3)),
+                   p_positive=_r(p.get("p_positive"), 3), p_beat=_r(p.get("p_beat"), 3),
+                   call=calls.call_for(p.get("gain_mid"), p.get("p_positive"))),
         sentiment={k: (v if k == "overall" else dict(n=v.get("n"), score=v.get("score"), pos=v.get("pos"),
                                                      neg=v.get("neg"), hype=v.get("hype")))
                    for k, v in sen.items()},
@@ -212,7 +213,7 @@ def scored(rows=None, actual=None):
             label = rec["listing"]["label"]
             row.update(
                 inside=None if m["gain_low"] is None else m["gain_low"] <= g <= m["gain_high"],
-                direction_ok=None if m["p_positive"] is None else (m["p_positive"] >= 0.5) == (g > 0),
+                direction_ok=calls.call_right(m, g),
                 verdict_ok=None if label == "Not enough data" else (label in ("Good", "Moderate")) == (g > 0),
                 error=None if m["gain_mid"] is None else abs(m["gain_mid"] - g),
                 brier=None if m["p_positive"] is None else (m["p_positive"] - (g > 0)) ** 2)
@@ -272,7 +273,7 @@ def print_report():
     rows = scored()
     s = summary(rows)
     print(f"IPOs tracked: {s['n']}  scored: {s['scored']}  waiting: {s['waiting']}")
-    for label, key in (("Inside predicted range", "range_hit"), ("Direction right (chance >= 50%)", "direction"),
+    for label, key in (("Inside predicted range", "range_hit"), ("Call right (up / down / flat)", "direction"),
                        ("Verdict right (Good/Moderate = gain)", "verdict")):
         v, k = s[key]
         print(f"  {label}: {'-' if v is None else f'{v:.0f}%'} of {k}")
