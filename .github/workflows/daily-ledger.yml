@@ -1,5 +1,6 @@
-# Logs the prediction for every live IPO four times a day and commits it, so each entry carries
-# GitHub's own timestamp: public proof it was made before the IPO listed.
+# Logs the prediction for every live IPO several times a day and commits it, so each entry carries
+# GitHub's own timestamp: public proof it was made before the IPO listed. The midday runs also score
+# IPOs that listed that morning.
 name: Daily prediction log
 
 on:
@@ -7,6 +8,8 @@ on:
     - cron: "30 0 * * *"    # 06:00 IST, early backup in case later runs are delayed
     - cron: "30 2 * * *"    # 08:00 IST, before 09:00 on listing days
     - cron: "0 3 * * *"     # 08:30 IST, final morning attempt (GitHub may delay it)
+    - cron: "45 5 * * *"    # 11:15 IST, scores IPOs that listed at 10:00 the same morning
+    - cron: "30 8 * * *"    # 14:00 IST, backup in case the 11:15 run is delayed
     - cron: "30 12 * * *"   # 18:00 IST, after the day's GMP and subscription updates
   workflow_dispatch:        # "Run workflow" button on the Actions tab
     inputs:
