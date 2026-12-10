@@ -23,6 +23,7 @@ from web import render, snapshot
 SITE = "https://mr360-error404.github.io/ipo-analyzer/"
 BASE = "/ipo-analyzer/"
 APP = "https://greyledger.streamlit.app/"
+GOOGLE_VERIFY = "WZqvr6_cTgsd3713iMmFqVBd_LitzwCsPQo2H5nijow"  # Google Search Console ownership (not a secret)
 ARCHIVE = os.path.join(os.path.dirname(snapshot.SNAPSHOT), "ipo_archive.json")
 FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E"
            "%3Crect width='16' height='16' fill='%23111'/%3E%3Crect x='4' y='4' width='8' height='8' fill='%23c8211b'/%3E%3C/svg%3E")
@@ -49,6 +50,7 @@ def doc(path, title, description, body, have=()):
 <title>{e(title)}</title>
 <meta name="description" content="{e(description)}">
 <link rel="canonical" href="{e(url)}">
+<meta name="google-site-verification" content="{GOOGLE_VERIFY}">
 <link rel="icon" href="{FAVICON}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Greyledger">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description)}">
