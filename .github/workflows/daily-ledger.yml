@@ -57,7 +57,16 @@ jobs:
         run: |
           git config user.name "mr360-error404"
           git config user.email "323194232+mr360-error404@users.noreply.github.com"
-          git add data/ledger.jsonl data/site_snapshot.json
+          git add data/ledger.jsonl data/site_snapshot.json data/ipo_archive.json
           if git diff --cached --quiet; then echo "Nothing new to log"; exit 0; fi
           git commit -m "Ledger: predictions logged $(TZ=Asia/Kolkata date '+%Y-%m-%d %H:%M IST')"
           git pull --rebase --quiet && git push
+
+  publish:
+    # Pushes made by this job don't trigger other workflows, so publish the website from here.
+    needs: log
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/site.yml

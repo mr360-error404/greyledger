@@ -92,6 +92,8 @@ def build(progress=print):
         except Exception as e:
             progress(f"   failed: {type(e).__name__}: {e}")
     out = dict(built=datetime.now(IST).isoformat(timespec="minutes"), ipos=rows, track=track_data())
+    from web.static_site import update_archive
+    update_archive(rows)  # IPO pages stay on the public site after listing
     with open(SNAPSHOT, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False)
     return out

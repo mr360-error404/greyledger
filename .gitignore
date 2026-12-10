@@ -13,3 +13,6 @@ data/social/
 # Local secrets (API keys) if ever added
 .streamlit/secrets.toml
 .env
+
+# Built website (published by .github/workflows/site.yml)
+_site/
