@@ -408,6 +408,10 @@ def evaluate(res, weights=None, thresholds=None):
             comps.append((name, override.get(name, w), s, notes))
         fl = [(sev, t) for h, sev, t in flags if h in ("both", key if key == "listing" else "long")]
         v = _verdict(comps, [(None, sev, t) for sev, t in fl], (thresholds or THRESHOLDS)[key])
+        if key == "listing" and m.get("gmp_pct") is None:
+            # The grey market is most of this score, and every backtested IPO had one. Without it the few
+            # small parts left could still average out to "Good" (from 12 Dec 2026; older entries keep theirs).
+            v = dict(v, score=None, label="Not enough data", severe=0, confidence="Low")
         out[key] = dict(**v, flags=fl, components=[
             dict(name=n, weight=w, score=None if s is None else round(s * 100), notes=nt)
             for n, w, s, nt in comps])

@@ -15,7 +15,7 @@ GROUP_NOTE = {
     "Moderate": "Listing score 50 to 69. Mixed signals. In past tests, 81% listed above issue price, with smaller gains.",
     "Risky": "Listing score 40 to 49, or lowered by a red flag.",
     "Avoid": "Listing score below 40, or lowered by red flags. In past tests, only 40% listed above issue price.",
-    "Not enough data": "Not enough data yet, usually because there is no grey market price.",
+    "Not enough data": "No grey market price yet, so there is no listing-day rating. One appears as soon as traders quote a price.",
 }
 
 
@@ -409,13 +409,16 @@ def _verdict_block(title, v, lines):
     ca = (f'<ul class="flags caution">{"".join(f"<li>{esc(t)}</li>" for t in cautions)}</ul>' if cautions else "")
     down = f" · pulled down by {v['severe']} red flag{'s' if v['severe'] > 1 else ''}" if v.get("severe") else ""
     li = "".join(f"<li><span>{esc(k)}</span><b>{val}</b></li>" for k, val in lines)
+    score = ("Waiting for more data before rating this one" if v["score"] is None else
+             f"Score {v['score']:.0f}/100 · {esc(v.get('confidence') or '—')} confidence ({v.get('coverage') or 0}% of inputs){down}")
+    what = "What we know so far" if v["score"] is None else "What went into this score"
     return f"""<div class="verdict">
   <div class="kicker">{esc(title)}</div>
   <div class="big {cls(v['label'])}">{esc(v['label'])}</div>
-  <div class="score">Score {num(v['score'], '{:.0f}')}/100 · {esc(v.get('confidence') or '—')} confidence ({v.get('coverage') or 0}% of inputs){down}</div>
+  <div class="score">{score}</div>
   {fl}{ca}
   <ul>{li}</ul>
-  <details><summary>What went into this score</summary>{comps}<ul class="small muted">{why}</ul></details>
+  <details><summary>{what}</summary>{comps}<ul class="small muted">{why}</ul></details>
 </div>"""
 
 
@@ -639,6 +642,8 @@ def method(bt):
     <li><b>Up, down or flat.</b> From 10 December 2026, when the grey market expects less than 2% either way, the call is
     "flat", and it counts as right if the IPO lists within 2% of its issue price. Before that date every call was up or
     down, and those results are scored by the old rule, unchanged.</li>
+    <li><b>No price, no rating.</b> From 12 December 2026, an IPO without a grey market price gets no listing-day rating.
+    Before that it was rated on whatever else was known, and those older ratings are left as they were.</li>
     <li>2024–26 was mostly a rising market. A long slump could behave differently.</li>
     <li>The grey market is unofficial and can be pushed around, especially for small SME issues.</li>
     <li>Older IPOs lack the institution / retail subscription split, so that part is tested on fewer cases.</li>

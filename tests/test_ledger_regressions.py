@@ -154,3 +154,22 @@ class EarlyAndMoveTests(unittest.TestCase):
                  dict(date="11-Dec", gmp_pct=39.37), dict(date="12-Dec", gmp_pct=39.37)]
         self.assertIn("+7.9 pts since 10 Dec", render.gmp_move(dict(gmp_pct=39.37, gmp_trend=trend)))
         self.assertEqual(render.gmp_move(dict(gmp_pct=None, gmp_trend=trend)), "")
+
+
+class NoGreyMarketPriceTests(unittest.TestCase):
+    """Meta Tech, Dec 2026: rated Good on valuation and public mood alone, with no grey market price."""
+
+    def listing(self, gmp):
+        from ipo import scoring
+        m = dict(gmp_pct=gmp, pe=10.0, peer_pe=30.0, status="Upcoming")
+        with patch.object(scoring, "metrics", return_value=m):
+            return scoring.evaluate({})["listing"]
+
+    def test_no_price_means_no_rating(self):
+        v = self.listing(None)
+        self.assertEqual(v["label"], "Not enough data")
+        self.assertIsNone(v["score"])
+
+    def test_price_brings_the_rating_back_even_at_zero(self):
+        self.assertIn(self.listing(30.0)["label"], ("Good", "Moderate"))
+        self.assertNotEqual(self.listing(0.0)["label"], "Not enough data")

@@ -87,7 +87,11 @@ def _pct(x):
 def ipo_description(c, rec):
     p, v = c["prediction"], c["verdict"]
     kind = "SME IPO" if c.get("sme") else "IPO"
-    bits = [f"{c['name']} {kind}: rated {v['listing']['label']} for listing day and {v['long_term']['label']} for holding."]
+    lst = ("no listing-day rating yet" if v["listing"]["label"] == "Not enough data"
+           else f"rated {v['listing']['label']} for listing day")
+    lt = ("no long-term rating yet" if v["long_term"]["label"] == "Not enough data"
+          else f"rated {v['long_term']['label']} for holding")
+    bits = [f"{c['name']} {kind}: {lst}, {lt}."]
     if p.get("gain_mid") is not None:
         bits.append(f"Grey market premium {_pct(c.get('gmp_pct'))}, expected listing gain {_pct(p['gain_mid'])} "
                     f"({p['gain_low']:+.0f}% to {p['gain_high']:+.0f}%), chance of a gain {p['p_positive'] * 100:.0f}%.")
