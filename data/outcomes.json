@@ -3,41 +3,693 @@
   "gain": 11.11,
   "first_seen": "2026-12-08T11:10:45Z"
  },
+ "a-one-steels-ipo": {
+  "gain": 12.35,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "aadhar-housing-finance-ipo": {
+  "gain": 0.0,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "aasaan-loans-ipo": {
+  "gain": 5.83,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "aastha-spintex-ipo": {
+  "gain": -4.41,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "acme-solar-holdings-ipo": {
+  "gain": -13.15,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "aditya-infotech-ipo": {
+  "gain": 50.37,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "adroit-industries-ipo": {
+  "gain": 75.37,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "advance-agrolife-ipo": {
+  "gain": 14.0,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "advit-jewels-ipo": {
+  "gain": 37.68,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "aegis-vopak-terminals-ipo": {
+  "gain": -6.38,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "aequs-ipo": {
+  "gain": 12.9,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "afcons-infrastructure-ipo": {
+  "gain": -7.99,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
  "airpro-technology-ipo": {
   "gain": 0.91,
   "first_seen": "2026-12-04T21:06:22Z"
+ },
+ "ajax-engineering-ipo": {
+  "gain": -8.43,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "akums-drugs-and-pharmaceuticals-ipo": {
+  "gain": 6.77,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "all-time-plastics-ipo": {
+  "gain": 13.2,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "allied-blenders-ipo": {
+  "gain": 13.88,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "alpine-texworld-ipo": {
+  "gain": 0.0,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "amanta-healthcare-ipo": {
+  "gain": 7.14,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "anand-rathi-stock-brokers-ipo": {
+  "gain": 4.35,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "anantam-highways-invit": {
+  "gain": 3.0,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "anlon-healthcare-ipo": {
+  "gain": 1.1,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "annu-projects-ipo": {
+  "gain": -27.27,
+  "first_seen": "2026-12-12T10:22+05:30"
  },
  "antala-industries-ipo": {
   "gain": -20.0,
   "first_seen": "2026-11-11T06:57:20Z"
  },
+ "anthem-biosciences-ipo": {
+  "gain": 26.85,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "apeejay-surrendra-park-ipo": {
+  "gain": 20.0,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "ardee-industries-ipo": {
+  "gain": 35.85,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "arisinfra-solutions-ipo": {
+  "gain": -7.66,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "arkade-developers-ipo": {
+  "gain": 36.72,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "armee-infotech-ipo": {
+  "gain": 0.0,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "asset-reconstruction-ipo": {
+  "gain": 0.0,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "ather-energy-ipo": {
+  "gain": 2.18,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "atlanta-electricals-ipo": {
+  "gain": 13.66,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "augmont-enterprises-ipo": {
+  "gain": 21.95,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "awfis-space-solutions-ipo": {
+  "gain": 13.58,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "baazar-style-retail-ipo": {
+  "gain": 0.0,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "bajaj-housing-finance-ipo": {
+  "gain": 114.29,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "bansal-wire-ipo": {
+  "gain": 39.06,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "behari-lal-engineering-ipo": {
+  "gain": 63.16,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "belrise-industries-ipo": {
+  "gain": 11.11,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "bharat-highways-invit": {
+  "gain": 1.1,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "bharti-hexacom-ipo": {
+  "gain": 32.46,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "blackbuck-ipo": {
+  "gain": 2.89,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "bls-e-services-ipo": {
+  "gain": 125.93,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "bls-polymers-ipo": {
+  "gain": 65.33,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "bluestone-jewellery-ipo": {
+  "gain": -1.35,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "bmw-ventures-ipo": {
+  "gain": -21.21,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "bombay-coated-and-special-steels-ipo": {
+  "gain": 10.98,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "bonfiglioli-transmissions-ipo": {
+  "gain": 0.0,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "borana-weaves-ipo": {
+  "gain": 12.5,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "brainbees-solutions-firstcry-ipo": {
+  "gain": 40.0,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "brigade-hotel-ventures-ipo": {
+  "gain": -9.89,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "caliber-mining-ipo": {
+  "gain": 17.98,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "canara-hsbc-life-insurance-ipo": {
+  "gain": 0.0,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "canara-robeco-ipo": {
+  "gain": 5.36,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "capillary-technologies-ipo": {
+  "gain": -0.88,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "capital-sfb-ipo": {
+  "gain": -8.07,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "carraro-india-ipo": {
+  "gain": -7.53,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "ceigall-india-ipo": {
+  "gain": 4.49,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "cmr-green-technologies-ipo": {
+  "gain": 39.58,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "concord-enviro-ipo": {
+  "gain": 17.83,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "cordelia-cruises-ipo": {
+  "gain": -38.12,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "corona-remedies-ipo": {
+  "gain": 38.42,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "crizac-ipo": {
+  "gain": 14.71,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
  "crystal-crop-protection-ipo": {
   "gain": 2.21,
   "first_seen": "2026-11-26T08:46:16Z"
+ },
+ "csm-technologies-ipo": {
+  "gain": 0.0,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "cube-highways-trust-invit": {
+  "gain": 1.97,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "dam-capital-advisors-ipo": {
+  "gain": 38.87,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "dee-piping-systems-ipo": {
+  "gain": 67.0,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "deepa-jewellers-ipo": {
+  "gain": 24.86,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "deepak-builders-engineers-ipo": {
+  "gain": -1.48,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "dev-accelerator-ipo": {
+  "gain": 0.0,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "dhoot-transmission-ipo": {
+  "gain": 37.77,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "diffusion-engineers-ipo": {
+  "gain": 15.18,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "eaaa-india-alternatives-ipo": {
+  "gain": 0.63,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "eco-mobility-ipo": {
+  "gain": 16.77,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "elevate-campuses-ipo": {
+  "gain": -1.91,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "ellenbarrie-industrial-gases-ipo": {
+  "gain": 21.5,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "emcure-pharma-ipo": {
+  "gain": 31.45,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "emmvee-photovoltaic-ipo": {
+  "gain": 0.0,
+  "first_seen": "2026-12-12T10:22+05:30"
  },
  "encube-ethicals-ipo": {
   "gain": 43.84,
   "first_seen": "2026-12-10T14:47:18Z"
  },
+ "entero-healthcare-solutions-ipo": {
+  "gain": -2.33,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "enviro-infra-engineers-ipo": {
+  "gain": 48.65,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "epack-durable-ipo": {
+  "gain": -3.91,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "epack-prefab-technologies-ipo": {
+  "gain": -9.88,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "esds-software-ipo": {
+  "gain": 76.46,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "euro-pratik-ipo": {
+  "gain": 10.16,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "excelsoft-technologies-ipo": {
+  "gain": 12.5,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "exicom-tele-systems-ipo": {
+  "gain": 86.62,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "fabtech-technologies-ipo": {
+  "gain": 0.52,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
  "foodlink-fb-ipo": {
   "gain": 0.52,
   "first_seen": "2026-12-03T15:13:42Z"
+ },
+ "fujiyama-power-systems-ipo": {
+  "gain": -3.51,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "fusion-cx-ipo": {
+  "gain": 5.54,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "gaja-alternative-asset-management-ipo": {
+  "gain": 15.62,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "gala-precision-engineering-ipo": {
+  "gain": 36.31,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "ganesh-consumer-ipo": {
+  "gain": -8.06,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "garuda-construction-and-engineering-ipo": {
+  "gain": 10.53,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "gem-aromatics-ipo": {
+  "gain": 2.49,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "german-green-steel-and-power-ipo": {
+  "gain": 2.16,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "gk-energy-ipo": {
+  "gain": 11.76,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "glass-wall-systems-ipo": {
+  "gain": 6.59,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "globe-civil-projects-ipo": {
+  "gain": 26.76,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "glottis-ipo": {
+  "gain": -34.88,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "gng-electronics-ipo": {
+  "gain": 49.79,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "go-digit-general-insurance-ipo": {
+  "gain": 5.15,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "godavari-biorefineries-ipo": {
+  "gain": -12.5,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "gopal-namkeen-ipo": {
+  "gain": -12.47,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "gpt-healthcare-ipo": {
+  "gain": 15.59,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "groww-ipo": {
+  "gain": 12.0,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "gujarat-kidney-and-super-speciality-ipo": {
+  "gain": 5.26,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "hd-fire-protect-ipo": {
+  "gain": 23.62,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "hdb-financial-ipo": {
+  "gain": 12.84,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "hero-motors-ipo": {
+  "gain": -2.38,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "hexagon-nutrition-ipo": {
+  "gain": 7.22,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "hexaware-technologies-ipo": {
+  "gain": 5.3,
+  "first_seen": "2026-12-12T10:22+05:30"
  },
  "hgs-india-ipo": {
   "gain": 33.33,
   "first_seen": "2026-11-06T09:43:57Z"
  },
+ "highway-infrastructure-ipo": {
+  "gain": 64.29,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "horizon-industrial-parks-ipo": {
+  "gain": 0.42,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "hy-tech-engineers-ipo": {
+  "gain": 41.51,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "hyundai-motor-ipo": {
+  "gain": -1.33,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "icici-prudential-amc-ipo": {
+  "gain": 20.09,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "indegene-ipo": {
+  "gain": 44.91,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "indiqube-spaces-ipo": {
+  "gain": -8.86,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "indo-mim-ipo": {
+  "gain": 44.33,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "indogulf-cropsciences-ipo": {
+  "gain": 0.0,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
  "integris-medtech-ipo": {
   "gain": 1.69,
   "first_seen": "2026-12-11T06:02:40Z"
+ },
+ "interarch-building-products-ipo": {
+  "gain": 44.33,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "international-gemmological-institute-ipo": {
+  "gain": 21.07,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "inventurus-knowledge-solutions-ipo": {
+  "gain": 39.65,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "ivalue-infosolutions-ipo": {
+  "gain": -4.7,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "ixigo-ipo": {
+  "gain": 48.49,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "jain-resource-recycling-ipo": {
+  "gain": 14.25,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "jana-sfb-ipo": {
+  "gain": -4.35,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "jaro-education-ipo": {
+  "gain": 0.0,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "jg-chemicals-ipo": {
+  "gain": -5.43,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "jindal-supreme-ipo": {
+  "gain": 29.03,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "jinkushal-industries-ipo": {
+  "gain": 3.31,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "jio-platforms-ipo": {
+  "gain": 21.36,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "jnk-india-ipo": {
+  "gain": 49.64,
+  "first_seen": "2026-12-12T10:22+05:30"
  },
  "johnsoncab-electricals-ipo": {
   "gain": 19.25,
   "first_seen": "2026-11-06T09:43:57Z"
  },
+ "jsw-cement-ipo": {
+  "gain": 4.42,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "juniper-green-energy-ipo": {
+  "gain": 8.89,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "juniper-hotels-ipo": {
+  "gain": 1.39,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "jyoti-cnc-automation-ipo": {
+  "gain": 11.78,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "kalpataru-ipo": {
+  "gain": 0.0,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "kanohar-electricals-ipo": {
+  "gain": 8.47,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "karamtara-engineering-ipo": {
+  "gain": 25.98,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "knack-packaging-ipo": {
+  "gain": 10.59,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "knowledge-realty-trust-reit-ipo": {
+  "gain": 3.0,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "krn-heat-exchanger-ipo": {
+  "gain": 118.18,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "kronox-lab-sciences-ipo": {
+  "gain": 21.29,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "kross-ipo": {
+  "gain": 0.0,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "krystal-integrated-services-ipo": {
+  "gain": 9.79,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "ksh-international-ipo": {
+  "gain": -3.65,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "kusumgar-ipo": {
+  "gain": 35.8,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "lalithaa-jewellery-mart-ipo": {
+  "gain": 31.84,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "laser-power-infra-ipo": {
+  "gain": 16.82,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "laxmi-india-finance-ipo": {
+  "gain": -12.96,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "lcc-projects-ipo": {
+  "gain": 29.45,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "leap-india-ipo": {
+  "gain": 4.34,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "leela-hotels-ipo": {
+  "gain": -6.67,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "lenskart-solutions-ipo": {
+  "gain": -1.74,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "lg-electronics-india-ipo": {
+  "gain": 50.01,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "lohia-corp-ipo": {
+  "gain": 8.47,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "lumino-industries-ipo": {
+  "gain": 34.15,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
  "mahanadi-coalfields-ipo": {
   "gain": -1.47,
   "first_seen": "2026-11-27T08:57:12Z"
+ },
+ "mamata-machinery-ipo": {
+  "gain": 146.91,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "manba-finance-ipo": {
+  "gain": 20.83,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "mangal-electrical-ipo": {
+  "gain": -0.89,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "manika-plastech-ipo": {
+  "gain": 0.0,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "manipal-health-enterprises-ipo": {
+  "gain": 10.51,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "manipal-payment-and-identity-solutions-ipo": {
+  "gain": -2.65,
+  "first_seen": "2026-12-12T10:22+05:30"
  },
  "matangi-rubber-ipo": {
   "gain": 0.0,
@@ -47,9 +699,277 @@
   "gain": 90.0,
   "first_seen": "2026-11-06T09:43:57Z"
  },
+ "mb-engineering-ipo": {
+  "gain": 0.0,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "medi-assist-healthcare-ipo": {
+  "gain": 10.05,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "meesho-ipo": {
+  "gain": 46.4,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "midwest-ipo": {
+  "gain": 9.39,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "milky-mist-dairy-food-ipo": {
+  "gain": 17.86,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "mksons-fine-jewels-ipo": {
+  "gain": 5.56,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "mobikwik-ipo": {
+  "gain": 57.71,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "molbio-diagnostics-ipo": {
+  "gain": 21.44,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "moneyview-ipo": {
+  "gain": 61.76,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
  "monomark-engineering-ipo": {
   "gain": 18.46,
   "first_seen": "2026-12-09T11:53:54Z"
+ },
+ "mukka-proteins-ipo": {
+  "gain": 42.86,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "mv-electrosystems-ipo": {
+  "gain": 22.35,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "national-securities-depository-limited-nsdl-ipo": {
+  "gain": 10.0,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "nephrocare-health-ipo": {
+  "gain": 6.52,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "nityas-gems-jewellery-ipo": {
+  "gain": 6.67,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "niva-bupa-health-insurance-ipo": {
+  "gain": 5.59,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "northern-arc-capital-ipo": {
+  "gain": 33.08,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "nova-agritech-ipo": {
+  "gain": 34.15,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "nse-ipo": {
+  "gain": 0.84,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "ntpc-green-energy-ipo": {
+  "gain": 3.24,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "ola-electric-ipo": {
+  "gain": 0.0,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "om-freight-forwarders-ipo": {
+  "gain": -39.63,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "orient-cables-ipo": {
+  "gain": 65.44,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "orient-technologies-ipo": {
+  "gain": 39.81,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "orkla-india-ipo": {
+  "gain": 2.75,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "oswal-pumps-ipo": {
+  "gain": 3.26,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "p-n-gadgil-jewellers-ipo": {
+  "gain": 72.92,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "pace-digitek-ipo": {
+  "gain": 2.74,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "paras-healthcare-ipo": {
+  "gain": 3.9,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "park-medi-world-ipo": {
+  "gain": -1.98,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "patel-retail-ipo": {
+  "gain": 17.65,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "physicswallah-ipo": {
+  "gain": 33.03,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "pine-labs-ipo": {
+  "gain": 9.5,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "platinum-industries-ipo": {
+  "gain": 31.58,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "popular-vehicles-services-ipo": {
+  "gain": -1.97,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "pranav-constructions-ipo": {
+  "gain": 33.06,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "prasol-chemicals-ipo": {
+  "gain": -9.76,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "premier-energies-ipo": {
+  "gain": 120.0,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "priority-jewels-ipo": {
+  "gain": 15.0,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "property-share-reit-ipo": {
+  "gain": 0.0,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "propshare-titania-scheme-sm-reit-ipo": {
+  "gain": 0.0,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "prostarm-info-systems-ipo": {
+  "gain": 14.29,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "purple-style-labs-ipo": {
+  "gain": -6.96,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "quality-power-ipo": {
+  "gain": 1.18,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "r-k-swamy-ipo": {
+  "gain": -13.19,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "rashi-peripherals-ipo": {
+  "gain": 9.16,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "rays-of-belief-ipo": {
+  "gain": 0.0,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "regaal-resources-ipo": {
+  "gain": 38.24,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "rentomojo-ipo": {
+  "gain": 19.42,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "rubicon-research-ipo": {
+  "gain": 27.84,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "runwal-enterprises-ipo": {
+  "gain": 0.0,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "saatvik-green-energy-ipo": {
+  "gain": 0.0,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "sagility-india-ipo": {
+  "gain": 3.53,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "sahajanand-medical-technologies-ipo": {
+  "gain": 7.89,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "sai-life-sciences-ipo": {
+  "gain": 18.4,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "sambhv-steel-tubes-ipo": {
+  "gain": 34.15,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "sanathan-textiles-ipo": {
+  "gain": 31.56,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "sanstar-ipo": {
+  "gain": 14.74,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "saraswati-saree-depot-ipo": {
+  "gain": 21.25,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "sbi-funds-management-ipo": {
+  "gain": 6.85,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "scoda-tubes-ipo": {
+  "gain": 0.0,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "senores-pharmaceuticals-ipo": {
+  "gain": 53.45,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "seshaasai-technologies-ipo": {
+  "gain": 2.13,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "sfc-environmental-technologies-ipo": {
+  "gain": 7.61,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "shah-investors-home-ipo": {
+  "gain": 2.4,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "shankesh-jewellers-ipo": {
+  "gain": 11.08,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "shanti-gold-ipo": {
+  "gain": 14.35,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "shiprocket-ipo": {
+  "gain": 35.05,
+  "first_seen": "2026-12-12T10:22+05:30"
  },
  "shree-balajee-tapes-packaging-ipo": {
   "gain": 0.0,
@@ -59,17 +979,161 @@
   "gain": -0.7,
   "first_seen": "2026-12-02T11:04:23Z"
  },
+ "shree-tirupati-balajee-ipo": {
+  "gain": 8.43,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "shreeji-shipping-global-ipo": {
+  "gain": 7.14,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "shringar-house-of-mangalsutra-ipo": {
+  "gain": 14.24,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "skyways-air-ipo": {
+  "gain": -10.14,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "smartworks-coworking-ipo": {
+  "gain": 6.88,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "snapdeal-ipo": {
+  "gain": -11.5,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "solarworld-energy-ipo": {
+  "gain": 10.68,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "sonaselection-india-ipo": {
+  "gain": 3.34,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "sri-lotus-developers-and-realty-ipo": {
+  "gain": 18.67,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "srit-india-ipo": {
+  "gain": 13.85,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "srm-contractors-ipo": {
+  "gain": 2.5,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "ss-retail-ipo": {
+  "gain": 47.17,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "stanley-lifestyles-ipo": {
+  "gain": 34.13,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "steamhouse-india-ipo": {
+  "gain": 16.67,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "studds-accessories-ipo": {
+  "gain": -3.42,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "sudeep-pharma-ipo": {
+  "gain": 23.1,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "sunshine-pictures-ipo": {
+  "gain": 9.97,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "suraksha-diagnostic-ipo": {
+  "gain": -0.68,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
  "swara-baby-products-ipo": {
   "gain": 0.99,
   "first_seen": "2026-12-09T11:53:54Z"
+ },
+ "swastika-infra-ipo": {
+  "gain": 8.11,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "swiggy-ipo": {
+  "gain": 7.69,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "symbiotec-pharmalab-ipo": {
+  "gain": 0.0,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "tata-capital-ipo": {
+  "gain": 1.23,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "tbo-tek-ipo": {
+  "gain": 55.0,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "technocraft-ventures-ipo": {
+  "gain": 33.96,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "tempsens-instruments-india-ipo": {
+  "gain": 111.33,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "tenneco-clean-ipo": {
+  "gain": 27.2,
+  "first_seen": "2026-12-12T10:22+05:30"
  },
  "tmc-transformers-india-ipo": {
   "gain": 9.03,
   "first_seen": "2026-12-11T06:02:40Z"
  },
+ "tolins-tyres-ipo": {
+  "gain": 0.88,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "tonbo-imaging-india-ipo": {
+  "gain": 65.71,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "transrail-lighting-ipo": {
+  "gain": 36.57,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "travel-food-services-ipo": {
+  "gain": 2.27,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
  "travelstack-tech-ipo": {
   "gain": -0.63,
   "first_seen": "2026-12-11T06:02:40Z"
+ },
+ "trualt-bioenergy-ipo": {
+  "gain": 10.3,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "turtlemint-fintech-solutions-ipo": {
+  "gain": -11.25,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "unicommerce-esolutions-ipo": {
+  "gain": 117.59,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "unimech-aerospace-ipo": {
+  "gain": 85.99,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "urban-company-ipo": {
+  "gain": 57.52,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "varmora-granito-ipo": {
+  "gain": 4.73,
+  "first_seen": "2026-12-12T10:22+05:30"
  },
  "vectras-enprocon-ipo": {
   "gain": 0.95,
@@ -79,12 +1143,80 @@
   "gain": 0.0,
   "first_seen": "2026-11-09T07:01:10Z"
  },
+ "veegaland-developers-ipo": {
+  "gain": 10.0,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "ventive-hospitality-ipo": {
+  "gain": 11.35,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "vi-fpo": {
+  "gain": 9.09,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "vibhor-steel-tubes-ipo": {
+  "gain": 181.46,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "vidya-wires-ipo": {
+  "gain": 0.0,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "vikram-solar-ipo": {
+  "gain": 1.81,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "vikran-engineering-ipo": {
+  "gain": 2.06,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "vishal-mega-mart-ipo": {
+  "gain": 33.33,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "vishal-nirmiti-ipo": {
+  "gain": -2.27,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
  "vishwas-refoils-consumer-ipo": {
   "gain": 6.67,
   "first_seen": "2026-12-10T14:47:18Z"
  },
+ "vms-tmt-ipo": {
+  "gain": 5.96,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "vraj-iron-and-steel-ipo": {
+  "gain": 15.94,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "waaree-energies-ipo": {
+  "gain": 66.33,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "wakefit-innovations-ipo": {
+  "gain": 0.0,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
  "watrana-rentals-ipo": {
   "gain": -0.82,
   "first_seen": "2026-11-27T08:57:12Z"
+ },
+ "western-carriers-india-ipo": {
+  "gain": -0.58,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "wework-india-management-ipo": {
+  "gain": 0.31,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "xtranet-technologies-ipo": {
+  "gain": 7.09,
+  "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "zetwerk-ipo": {
+  "gain": 5.46,
+  "first_seen": "2026-12-12T10:22+05:30"
  }
 }
