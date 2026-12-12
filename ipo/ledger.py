@@ -22,6 +22,7 @@ from . import backtest, calls, market, pipeline, sentiment, social
 
 IST = timezone(timedelta(hours=5, minutes=30))
 LEDGER = os.path.join(os.path.dirname(backtest.DATA), "ledger.jsonl")
+RESULTS = os.path.join(os.path.dirname(backtest.DATA), "outcomes.json")  # listing results, kept for good
 GENESIS = "0" * 64
 LIVE = ("Upcoming", "Open", "Closed", "Allotted")
 MIN_GAP_HOURS = 3      # don't log the same IPO again within this many hours
@@ -171,8 +172,37 @@ def log_live(progress=print, transcripts=True, force=False):
 
 # ---------------------------------------------------------------- scoring
 
+def _saved_results(path=None):
+    path = path or RESULTS
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def keep_results(fresh, path=None, now=None):
+    """Merge newly seen listing gains into the saved file and return slug -> gain for everything ever seen.
+
+    The live IPO list only covers recent issues, so a listing result used to vanish once its IPO dropped off
+    that list, and its call silently left the track record. A result, once seen, is now kept for good: the
+    first value seen wins (a listing gain doesn't change afterwards)."""
+    path = path or RESULTS
+    saved = _saved_results(path)
+    stamp = (now or datetime.now(IST)).isoformat(timespec="minutes")
+    added = False
+    for slug, g in fresh.items():
+        if g is not None and slug not in saved:
+            saved[slug] = dict(gain=g, first_seen=stamp)
+            added = True
+    if added:
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(dict(sorted(saved.items())), f, indent=1, ensure_ascii=False)
+            f.write("\n")
+    return {slug: v["gain"] for slug, v in saved.items()}
+
+
 def outcomes():
-    """slug -> actual listing gain %, from the live list (incl. SME) and the collected history."""
+    """slug -> actual listing gain %, from the saved results, the live list (incl. SME) and the collected history."""
     out = {}
     for rec in backtest._load().values():
         r = rec["row"]
@@ -190,7 +220,7 @@ def outcomes():
                 out[r["slug"]] = r["listing_gain_pct"]
     except Exception:
         pass
-    return out
+    return keep_results(out)
 
 
 def scored(rows=None, actual=None):

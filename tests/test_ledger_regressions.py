@@ -122,3 +122,19 @@ class CallTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class KeptResultsTests(unittest.TestCase):
+    def test_result_survives_after_ipo_leaves_live_list(self):
+        import os, tempfile
+        path = os.path.join(tempfile.mkdtemp(), "outcomes.json")
+        self.assertEqual(ledger.keep_results({"hgs-india-ipo": 33.33}, path=path), {"hgs-india-ipo": 33.33})
+        # next run: the live list no longer shows HGS
+        self.assertEqual(ledger.keep_results({"tmc-ipo": 9.03}, path=path),
+                         {"hgs-india-ipo": 33.33, "tmc-ipo": 9.03})
+
+    def test_first_value_seen_wins(self):
+        import os, tempfile
+        path = os.path.join(tempfile.mkdtemp(), "outcomes.json")
+        ledger.keep_results({"a-ipo": 5.0}, path=path)
+        self.assertEqual(ledger.keep_results({"a-ipo": 7.0}, path=path)["a-ipo"], 5.0)

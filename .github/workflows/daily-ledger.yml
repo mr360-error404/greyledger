@@ -57,7 +57,7 @@ jobs:
         run: |
           git config user.name "mr360-error404"
           git config user.email "323194232+mr360-error404@users.noreply.github.com"
-          git add data/ledger.jsonl data/site_snapshot.json data/ipo_archive.json
+          git add data/ledger.jsonl data/site_snapshot.json data/ipo_archive.json data/outcomes.json
           if git diff --cached --quiet; then echo "Nothing new to log"; exit 0; fi
           git commit -m "Ledger: predictions logged $(TZ=Asia/Kolkata date '+%Y-%m-%d %H:%M IST')"
           git pull --rebase --quiet && git push
