@@ -151,7 +151,10 @@ def gmp_move(c):
     now = c.get("gmp_pct")
     if now is None:
         return ""
-    for t in reversed(c.get("gmp_trend") or []):
+    trend = c.get("gmp_trend") or []
+    for t in reversed(trend):
+        if t["date"] == trend[-1]["date"]:
+            continue    # the current day: the source can update it between our two page reads
         if t.get("gmp_pct") is not None and abs(now - t["gmp_pct"]) >= 1:
             return f'<span class="sub">{now - t["gmp_pct"]:+.1f} pts since {esc(t["date"].replace("-", " "))}</span>'
     return ""

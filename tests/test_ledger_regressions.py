@@ -154,6 +154,8 @@ class EarlyAndMoveTests(unittest.TestCase):
                  dict(date="11-Dec", gmp_pct=39.37), dict(date="12-Dec", gmp_pct=39.37)]
         self.assertIn("+7.9 pts since 10 Dec", render.gmp_move(dict(gmp_pct=39.37, gmp_trend=trend)))
         self.assertEqual(render.gmp_move(dict(gmp_pct=None, gmp_trend=trend)), "")
+        trend[-1]["gmp_pct"] = 37.8    # source changed today's price between reading the list and the trend page
+        self.assertIn("+7.9 pts since 10 Dec", render.gmp_move(dict(gmp_pct=39.37, gmp_trend=trend)))
 
 
 class NoGreyMarketPriceTests(unittest.TestCase):
