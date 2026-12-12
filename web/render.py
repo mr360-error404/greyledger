@@ -3,7 +3,7 @@ import base64
 import html
 import os
 import re
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 
 from ipo import calls
 
@@ -120,6 +120,41 @@ def status_line(c):
         when_ = day(c["listing"]) if c["listing"][:4].isdigit() else c["listing"]
         bits.append(f"{'listed' if c['status'] == 'Listed' else 'lists'} {when_}")
     return " · ".join(bits)
+
+
+EARLY_DAYS = 2    # the chance of a gain was tested on grey market prices from the last 2 days before listing
+
+
+def days_to_listing(c, today=None):
+    """Days until listing, or None if listed or not dated. Live dates look like '18-Dec' (no year)."""
+    if c.get("status") == "Listed" or not c.get("listing"):
+        return None
+    today = today or datetime.now(timezone(timedelta(hours=5, minutes=30))).date()
+    for text, fmt in ((c["listing"][:10], "%Y-%m-%d"), (f"{c['listing']}-{today.year}", "%d-%b-%Y")):
+        try:
+            d = datetime.strptime(text, fmt).date()
+        except ValueError:
+            continue
+        if fmt == "%d-%b-%Y" and (today - d).days > 180:
+            d = d.replace(year=d.year + 1)    # a January listing seen in December
+        return (d - today).days
+    return None
+
+
+def is_early(c, today=None):
+    n = days_to_listing(c, today)
+    return n is not None and n > EARLY_DAYS
+
+
+def gmp_move(c):
+    """'+7.9 pts since 10 Dec': change from the last day the grey market price differed by a point or more."""
+    now = c.get("gmp_pct")
+    if now is None:
+        return ""
+    for t in reversed(c.get("gmp_trend") or []):
+        if t.get("gmp_pct") is not None and abs(now - t["gmp_pct"]) >= 1:
+            return f'<span class="sub">{now - t["gmp_pct"]:+.1f} pts since {esc(t["date"].replace("-", " "))}</span>'
+    return ""
 
 
 # ---------------------------------------------------------------- charts (inline SVG, no libraries)
@@ -336,10 +371,10 @@ def home(snap, ledger_summary, bt, ledger_n=0, rows=None):
             trs.append(f"""<tr>
   <td><a class="name" href="?ipo={esc(c['slug'])}" target="_self">{esc(c['name'])}</a>{sme}<span class="sub">{esc(status_line(c))}</span></td>
   <td data-k="Price" class="num">{num(c.get('price'), '₹{:,.0f}')}</td>
-  <td data-k="Grey market" class="num">{pct(c.get('gmp_pct'))}</td>
+  <td data-k="Grey market" class="num">{pct(c.get('gmp_pct'))}{gmp_move(c)}</td>
   <td data-k="Subscribed" class="num">{num(c.get('subscription'), '{:,.2f}', '×')}</td>
   <td data-k="Expected at listing" class="num">{exp}</td>
-  <td data-k="Chance of a gain" class="num">{num(None if p.get('p_positive') is None else p['p_positive'] * 100, '{:.0f}%')}<span class="sub">{('call: ' + call_of(dict(p, call=calls.call_for(p.get('gain_mid'), p.get('p_positive')))).lower()) if p.get('gain_mid') is not None else ''}</span></td>
+  <td data-k="Chance of a gain" class="num">{num(None if p.get('p_positive') is None else p['p_positive'] * 100, '{:.0f}%')}<span class="sub">{('call: ' + call_of(dict(p, call=calls.call_for(p.get('gain_mid'), p.get('p_positive')))).lower() + (' · early' if is_early(c) else '')) if p.get('gain_mid') is not None else ''}</span></td>
   <td data-k="Long-term rating">{rating(c['verdict']['long_term']['label'])}</td>
 </tr>""")
         body.append(f"""<div class="group">
@@ -352,6 +387,8 @@ def home(snap, ledger_summary, bt, ledger_n=0, rows=None):
         body.append('<p class="muted">No IPOs are open or about to list right now. Check back soon, or look one up below.</p>')
     out.append(f"""<div class="wrap"><section>
   <div class="sec-head"><h2>Live IPOs</h2><span class="muted small">Grouped by listing-day rating. The long-term rating is shown separately and can be different.</span></div>
+  <p class="note">Grey market prices change every day until listing, and our numbers move with them. <b>Early</b> means listing
+  is more than {EARLY_DAYS} days away: the chance of a gain was only tested on prices from the last {EARLY_DAYS} days, so expect it to change.</p>
   {''.join(body)}
 </section></div>""")
     return "".join(out)
@@ -389,6 +426,8 @@ def ipo_page(c, record=None, live=False):
         lst += [("Expected listing gain", pct(p["gain_mid"])),
                 ("Likely range (80% of past outcomes)", f'{p["gain_low"]:+.0f}% to {p["gain_high"]:+.0f}%'),
                 ("Chance it lists above issue price", f'{p["p_positive"] * 100:.0f}%')]
+        if is_early(c):
+            lst.append(("How firm is this?", f"Early: lists in {days_to_listing(c)} days, can change a lot"))
     else:
         lst.append(("Expected listing gain", '<span class="muted">needs a grey market price</span>'))
     if p.get("mood_median") is not None:

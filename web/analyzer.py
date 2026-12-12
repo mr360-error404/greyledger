@@ -1,5 +1,5 @@
 """HTML pieces for the Analyzer page (scan tables, backtest chart, AI and pasted-post results)."""
-from .render import LABELS, cls, day, esc, horizon_tag, num, pct, rating, status_line, svg_img
+from .render import LABELS, cls, day, esc, gmp_move, horizon_tag, is_early, num, pct, rating, status_line, svg_img
 
 
 def groups_html(ipos, horizon="listing"):
@@ -19,7 +19,8 @@ def groups_html(ipos, horizon="listing"):
             if key == "listing":
                 tail = (f'<td data-k="Expected" class="num">{pct(p.get("gain_mid"))}</td>'
                         f'<td data-k="Chance of a gain" class="num">'
-                        f'{num(None if p.get("p_positive") is None else p["p_positive"] * 100, "{:.0f}%")}</td>')
+                        f'{num(None if p.get("p_positive") is None else p["p_positive"] * 100, "{:.0f}%")}'
+                        f'{"<span class=sub>early</span>" if p.get("p_positive") is not None and is_early(c) else ""}</td>')
                 th = "<th>Expected</th><th>Chance of a gain</th>"
             else:
                 tail = (f'<td data-k="Chance to beat peers" class="num">'
@@ -33,7 +34,7 @@ def groups_html(ipos, horizon="listing"):
                 f'<tr><td><a class="name" href="?page=analyzer&ipo={esc(c["slug"])}" target="_self">{esc(c["name"])}</a>{sme}'
                 f'<span class="sub">{esc(status_line(c))}{flag_txt}</span></td>'
                 f'<td data-k="Score" class="num">{num(v["score"], "{:.0f}")}</td>'
-                f'<td data-k="Grey market" class="num">{pct(c.get("gmp_pct"))}</td>'
+                f'<td data-k="Grey market" class="num">{pct(c.get("gmp_pct"))}{gmp_move(c)}</td>'
                 f'<td data-k="Subscribed" class="num">{num(c.get("subscription"), "{:,.2f}", "×")}</td>{tail}</tr>')
         out.append(
             f'<div class="group"><div class="group-title {cls(label)}"><h3>{esc(label)} {horizon_tag(key)}</h3>'

@@ -5,6 +5,8 @@ name: Daily prediction log
 
 on:
   schedule:
+    - cron: "43 21 * * *"   # 03:13 IST; GitHub often starts jobs hours late, so night slots help
+    - cron: "17 23 * * *"   # 04:47 IST, same reason: a fresh call before 09:00 on listing days
     - cron: "30 0 * * *"    # 06:00 IST, early backup in case later runs are delayed
     - cron: "30 2 * * *"    # 08:00 IST, before 09:00 on listing days
     - cron: "0 3 * * *"     # 08:30 IST, final morning attempt (GitHub may delay it)

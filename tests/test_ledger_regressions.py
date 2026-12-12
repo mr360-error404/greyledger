@@ -138,3 +138,19 @@ class KeptResultsTests(unittest.TestCase):
         path = os.path.join(tempfile.mkdtemp(), "outcomes.json")
         ledger.keep_results({"a-ipo": 5.0}, path=path)
         self.assertEqual(ledger.keep_results({"a-ipo": 7.0}, path=path)["a-ipo"], 5.0)
+
+
+class EarlyAndMoveTests(unittest.TestCase):
+    def test_early_until_two_days_before_listing(self):
+        c = dict(status="Open", listing="18-Dec")
+        self.assertTrue(render.is_early(c, date(2026, 12, 12)))
+        self.assertFalse(render.is_early(c, date(2026, 12, 16)))
+        self.assertEqual(render.days_to_listing(dict(status="Open", listing="4-Jan"), date(2026, 12, 30)), 5)
+        self.assertFalse(render.is_early(dict(status="Listed", listing="2026-12-18"), date(2026, 12, 12)))
+        self.assertFalse(render.is_early(dict(status="Upcoming", listing=None), date(2026, 12, 12)))
+
+    def test_move_is_measured_from_last_different_price(self):
+        trend = [dict(date="9-Dec", gmp_pct=22.83), dict(date="10-Dec", gmp_pct=31.5),
+                 dict(date="11-Dec", gmp_pct=39.37), dict(date="12-Dec", gmp_pct=39.37)]
+        self.assertIn("+7.9 pts since 10 Dec", render.gmp_move(dict(gmp_pct=39.37, gmp_trend=trend)))
+        self.assertEqual(render.gmp_move(dict(gmp_pct=None, gmp_trend=trend)), "")
