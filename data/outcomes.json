@@ -239,6 +239,10 @@
   "gain": 4.49,
   "first_seen": "2026-12-12T10:22+05:30"
  },
+ "cloud-interiors-ipo": {
+  "gain": -4.55,
+  "first_seen": "2026-12-14T15:14+05:30"
+ },
  "cmr-green-technologies-ipo": {
   "gain": 39.58,
   "first_seen": "2026-12-12T10:22+05:30"
@@ -442,6 +446,10 @@
  "gujarat-kidney-and-super-speciality-ipo": {
   "gain": 5.26,
   "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "gujarat-victory-forging-ipo": {
+  "gain": 0.0,
+  "first_seen": "2026-12-14T15:14+05:30"
  },
  "hd-fire-protect-ipo": {
   "gain": 23.62,
@@ -987,6 +995,10 @@
   "gain": 7.14,
   "first_seen": "2026-12-12T10:22+05:30"
  },
+ "shreyas-fabtech-ipo": {
+  "gain": 14.21,
+  "first_seen": "2026-12-14T15:14+05:30"
+ },
  "shringar-house-of-mangalsutra-ipo": {
   "gain": 14.24,
   "first_seen": "2026-12-12T10:22+05:30"
@@ -1214,6 +1226,10 @@
  "xtranet-technologies-ipo": {
   "gain": 7.09,
   "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "yogiraj-powertech-ipo": {
+  "gain": 0.0,
+  "first_seen": "2026-12-14T15:14+05:30"
  },
  "zetwerk-ipo": {
   "gain": 5.46,
