@@ -596,6 +596,9 @@ def method(bt):
     if not bt:
         return '<div class="wrap hero"><h1>Method</h1><p class="lede">Backtest results are not available.</p></div>'
     s, h, wf = bt["summary"], bt["holdout"], bt.get("walk_forward") or {}
+    sme = bt.get("walk_forward_sme") or {}
+    sme_hit = (f" For SME IPOs, which swing more and have their own wider range, it was {sme['range_hit']:.0f}% of "
+               f"{sme['n']}.") if sme else ""
     def by_label(part, col, col2):
         return "".join(f'<tr><td>{rating(g["label"])}</td><td data-k="IPOs" class="num">{g["n"]}</td>'
                        f'<td data-k="{esc(col)}" class="num">{pct(g["median"])}</td>'
@@ -629,7 +632,7 @@ def method(bt):
       <p class="note">Each quarter predicted using only earlier IPOs ({wf.get('n', 0)} IPOs). When the model said a chance was
       high, it should come true about that often: dots on the dashed line are perfectly calibrated.</p>
       {calibration_chart(wf.get('calibration'))}
-      <p class="note">The listing range caught {wf.get('range_hit', 0):.0f}% of real outcomes (target: 80%).</p></div>
+      <p class="note">The listing range caught {wf.get('range_hit', 0):.0f}% of real mainboard outcomes (target: 80%).{sme_hit}</p></div>
     <div><h2>What a rating looks at</h2><div class="prose small">
       <p><b>Listing day:</b> mainly the grey market, along with demand for the issue, broker views, how similar IPOs
       listed recently, price and public mood.</p>
@@ -647,6 +650,9 @@ def method(bt):
     down, and those results are scored by the old rule, unchanged.</li>
     <li><b>No price, no rating.</b> From 12 December 2026, an IPO without a grey market price gets no listing-day rating.
     Before that it was rated on whatever else was known, and those older ratings are left as they were.</li>
+    <li><b>Sharper odds, wider SME ranges.</b> From 15 December 2026, IPOs with a weak or negative grey market price get
+    a lower chance of a gain, and SME IPOs get a wider range of their own, never above +90%, the most an SME has been
+    allowed to list at since July 2024. Earlier predictions are left as they were.</li>
     <li>2024–26 was mostly a rising market. A long slump could behave differently.</li>
     <li>The grey market is unofficial and can be pushed around, especially for small SME issues.</li>
     <li>Older IPOs lack the institution / retail subscription split, so that part is tested on fewer cases.</li>

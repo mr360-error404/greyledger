@@ -1,3 +1,5 @@
+import json
+import pickle
 import unittest
 from datetime import date, datetime
 from unittest.mock import Mock, patch
@@ -118,6 +120,70 @@ class CallTests(unittest.TestCase):
         self.assertFalse(calls.call_right(dict(p_positive=0.457), 0.52))
         self.assertTrue(calls.call_right(dict(p_positive=0.64), 2.21))
         self.assertIsNone(calls.call_right(dict(p_positive=None), 0.9))
+
+
+class ListingModelTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        rng = np.random.default_rng(0)
+        g = np.concatenate([rng.uniform(-8, -1, 20), rng.uniform(0.5, 60, 180)])
+        main = [dict(gmp_pct=x, gain=x + e, sme=False) for x, e in zip(g, rng.normal(0, 4, 200))]
+        sme = [dict(gmp_pct=x, gain=min(x + e, 90), sme=True) for x, e in zip(g, rng.normal(0, 12, 200))]
+        cls.rows = main + sme
+        cls.m = model.ListingModel().fit(cls.rows)
+
+    def test_no_price_means_no_prediction(self):
+        for missing in (None, float("nan")):
+            self.assertEqual(set(self.m.predict(missing).values()), {None})
+
+    def test_chance_rises_with_price_and_is_low_when_negative(self):
+        ps = [self.m.predict(g)["p_positive"] for g in (-5, -1, 0, 1, 5, 20, 60)]
+        self.assertEqual(ps, sorted(ps))
+        self.assertLess(ps[0], 0.3)
+
+    def test_sme_range_is_wider_and_never_above_the_cap(self):
+        main, sme = self.m.predict(10), self.m.predict(10, sme=True)
+        self.assertGreater(sme["gain_high"] - sme["gain_low"], main["gain_high"] - main["gain_low"])
+        for g in (60, 90, 140):
+            p = self.m.predict(g, sme=True)
+            self.assertLessEqual(p["gain_mid"], 90)
+            self.assertLessEqual(p["gain_high"], 90)
+            self.assertLess(p["gain_low"], p["gain_mid"])
+        self.assertEqual(self.m.predict(140)["gain_mid"], 140)  # mainboard has no such limit
+
+    def test_zero_price_rows_and_sme_rows_do_not_teach_the_chance(self):
+        extra = [dict(gmp_pct=0.0, gain=-20, sme=False)] * 100 + [dict(gmp_pct=10, gain=-20, sme=True)] * 100
+        again = model.ListingModel().fit(self.rows + extra)
+        self.assertAlmostEqual(again.predict(5)["p_positive"], self.m.predict(5)["p_positive"])
+
+    def test_published_model_file_opens_and_keeps_both_versions(self):
+        with open(model.MODEL_FILE, "rb") as f:
+            saved = pickle.load(f)
+        self.assertEqual(type(saved["listing"]).__module__, "ipo.model")
+        p = model.predict_live(dict(gmp_pct=-5.0), saved)
+        self.assertEqual(p["version"], model.VERSION)
+        self.assertLess(p["p_positive"], p["old"]["p_positive"])
+        self.assertIsNone(model.predict_live({}, saved)["gain_mid"])
+
+    def test_ledger_entry_has_both_versions_and_demand(self):
+        ipo = dict(slug="x", name="Example", status="Open", listing="2026-12-20", sme=False, gmp_pct=-5.0)
+        verdict = dict(label="Avoid", score=20, flags=[])
+        with open(model.MODEL_FILE, "rb") as f:
+            p = model.predict_live(dict(gmp_pct=-5.0), pickle.load(f))
+        rec = ledger.record(dict(ipo=ipo, scores=dict(listing=verdict, long_term=verdict), prediction=p,
+                                 subscription=dict(qib=2.5, total=1.1, anchors=[("A", 1)])), at("08:00"))
+        self.assertEqual(rec["demand"], dict(qib=2.5, nii=None, retail=None, employee=None, total=1.1))
+        self.assertEqual((rec["model"]["version"], rec["model"]["call"], rec["model_old"]["call"]), (2, "down", "down"))
+        json.dumps(rec)  # must be storable
+
+    def test_versions_are_compared_only_where_both_were_logged(self):
+        new = dict(gain_mid=-5, gain_low=-14, gain_high=0, p_positive=0.0, call="down")
+        old = dict(new, p_positive=0.5)
+        rows = [dict(state="scored", actual=-4, model=new, model_old=old), dict(state="scored", actual=9, model=new),
+                dict(state="waiting for listing", model=new, model_old=old)]
+        v = ledger.compare_versions(rows)
+        self.assertEqual((v["n"], v["new"]["brier"], v["old"]["brier"], v["new"]["calls"]), (1, 0.0, 0.25, 100))
+        self.assertEqual(ledger.compare_versions([]), dict(n=0))
 
 
 if __name__ == "__main__":

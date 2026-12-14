@@ -120,6 +120,7 @@ def record(res, now=None):
                                url=it.get("url", ""), date=it.get("date", ""), views=it.get("views"),
                                score=_r(s["score"], 3), stance=_stance(s["score"]), hype=bool(s.get("hype"))))
     sen = res.get("sentiment") or {}
+    sub = res.get("subscription") or {}
     return dict(
         kind="prediction", logged_at=now.isoformat(timespec="seconds"), slug=ipo["slug"], name=ipo["name"],
         sme=bool(ipo.get("sme")), status=ipo["status"], price=ipo.get("price"), size_cr=ipo.get("size_cr"),
@@ -128,13 +129,20 @@ def record(res, now=None):
         listing=dict(label=sc["listing"]["label"], score=sc["listing"]["score"]),
         long_term=dict(label=sc["long_term"]["label"], score=sc["long_term"]["score"]),
         flags=sorted({t for k in ("listing", "long_term") for _, t in sc[k]["flags"]}),
-        model=dict(gain_mid=_r(p.get("gain_mid")), gain_low=_r(p.get("gain_low")), gain_high=_r(p.get("gain_high")),
-                   p_positive=_r(p.get("p_positive"), 3), p_beat=_r(p.get("p_beat"), 3),
-                   call=calls.call_for(p.get("gain_mid"), p.get("p_positive"))),
+        # Times subscribed by each group. The sources lock this once an IPO is old, so it is kept from here on.
+        demand={k: sub.get(k) for k in ("qib", "nii", "retail", "employee", "total")},
+        model=dict(_listing_prediction(p), p_beat=_r(p.get("p_beat"), 3), version=p.get("version", 1)),
+        # What the first version of the model says about the same IPO at the same moment; see compare_versions().
+        model_old=_listing_prediction(p["old"]) if p.get("old") else None,
         sentiment={k: (v if k == "overall" else dict(n=v.get("n"), score=v.get("score"), pos=v.get("pos"),
                                                      neg=v.get("neg"), hype=v.get("hype")))
                    for k, v in sen.items()},
         voices=voices)
+
+
+def _listing_prediction(p):
+    return dict(gain_mid=_r(p.get("gain_mid")), gain_low=_r(p.get("gain_low")), gain_high=_r(p.get("gain_high")),
+                p_positive=_r(p.get("p_positive"), 3), call=calls.call_for(p.get("gain_mid"), p.get("p_positive")))
 
 
 def log_live(progress=print, transcripts=True, force=False):
@@ -266,6 +274,21 @@ def summary(rows):
                 mae=sum(errs) / len(errs) if errs else None, brier=sum(briers) / len(briers) if briers else None)
 
 
+def compare_versions(rows):
+    """Both versions of the model scored on the same listed IPOs (only those logged with both).
+    Lower is better for miss and brier; range_hit should be near 80%."""
+    both = [r for r in rows if r["state"] == "scored" and r.get("model_old")
+            and r["model_old"]["gain_mid"] is not None and r["model"]["gain_mid"] is not None]
+    out = dict(n=len(both))
+    for name, key in (("old", "model_old"), ("new", "model")) if both else ():
+        ps = [(r[key], r["actual"]) for r in both]
+        out[name] = dict(range_hit=sum(p["gain_low"] <= g <= p["gain_high"] for p, g in ps) / len(ps) * 100,
+                         miss=sum(abs(p["gain_mid"] - g) for p, g in ps) / len(ps),
+                         brier=sum((p["p_positive"] - (g > 0)) ** 2 for p, g in ps) / len(ps),
+                         calls=sum(bool(calls.call_right(p, g)) for p, g in ps) / len(ps) * 100)
+    return out
+
+
 def sentiment_test(rows, min_n=10):
     """Does pre-listing sentiment explain what GMP missed? Rank correlation of sentiment with (actual - GMP)."""
     pts = [(r["sentiment"].get("overall"), r["actual"] - r["gmp_pct"]) for r in rows
@@ -309,6 +332,11 @@ def print_report():
         print(f"  {label}: {'-' if v is None else f'{v:.0f}%'} of {k}")
     if s["mae"] is not None:
         print(f"  Average miss: {s['mae']:.1f} pts   Brier: {s['brier']:.3f}")
+    v = compare_versions(rows)
+    print(f"Old and new model on the same IPOs: {v['n']} so far" + ("" if v["n"] else " (none has listed yet)"))
+    for name in ("old", "new") if v["n"] else ():
+        print(f"  {name}: in range {v[name]['range_hit']:.0f}%, average miss {v[name]['miss']:.1f} pts, "
+              f"Brier {v[name]['brier']:.3f}, calls right {v[name]['calls']:.0f}%")
     t = sentiment_test(rows)
     print(f"Sentiment vs GMP's miss: n={t['n']}" + (f", rank corr {t['rho']:+.2f}" if t["rho"] is not None
                                                    else f" (needs {t['min_n']})"))

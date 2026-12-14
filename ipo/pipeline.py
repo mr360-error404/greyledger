@@ -42,7 +42,8 @@ def rescore(res, manual_text=""):
     res["outcome"] = backtest.outcome(res["ipo"]["slug"]) if res["ipo"].get("status") == "Listed" else None
     try:
         res["prediction"] = model.predict_live(res["scores"]["metrics"],
-                                               on_date=res["outcome"]["listed"] if res["outcome"] else None)
+                                               on_date=res["outcome"]["listed"] if res["outcome"] else None,
+                                               sme=bool(res["ipo"].get("sme")))
     except Exception as e:  # no backtest data yet, or a model problem: verdicts still work
         res["prediction"] = None
         res["errors"].append(f"Prediction model: {type(e).__name__}: {e}")

@@ -466,7 +466,7 @@ with bt:
                 hide_index=True, use_container_width=True)
         saved_model = model.load()
         if saved_model:
-            t = saved_model["test"]
+            t = model.combined_test(saved_model)
             st.subheader("Prediction model: walk-forward test")
             st.caption(f"Each quarter was predicted by a model trained only on IPOs that listed before it "
                        f"({t['n']} IPOs predicted).")

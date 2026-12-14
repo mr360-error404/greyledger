@@ -18,6 +18,7 @@ from bs4 import BeautifulSoup
 from . import fetch, market, num, scoring
 
 DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "backtest_data.json")
+LISTINGS = os.path.join(os.path.dirname(DATA), "listing_history.json")  # GMP and result only, incl. SME
 YEARS = (2024, 2025, 2026)
 LONG_TERM_MIN_DAYS = 180  # too early to judge a long-term call before this
 
@@ -27,11 +28,11 @@ def _pct(text):
     return float(m.group(1)) if m else None
 
 
-def history(years=YEARS):
-    """Listed mainboard IPOs with final GMP and real outcomes (investorgain GMP tracker)."""
+def history(years=YEARS, kind="ipo"):
+    """Listed IPOs with final GMP and real outcomes (investorgain GMP tracker). kind: 'ipo' (mainboard) or 'sme'."""
     out = {}
     for y in years:
-        html = fetch.get(f"{market.IG}/report/ipo-gmp-performance-tracker/377/ipo/?year={y}", ttl=86400)
+        html = fetch.get(f"{market.IG}/report/ipo-gmp-performance-tracker/377/{kind}/?year={y}", ttl=86400)
         for tr in BeautifulSoup(html, "html.parser").select("table tr"):
             c = tr.find_all("td")
             a = c[0].find("a", href=re.compile(r"^/gmp/[^/]+/\d+/")) if len(c) >= 11 else None
@@ -50,6 +51,37 @@ def history(years=YEARS):
                 gmp_pct=gmp / price * 100 if gmp is not None and price else None,
                 listing_gain_pct=_pct(t[8]), close_gain_pct=_pct(t[9]), ltp_return_pct=_pct(t[10]))
     return sorted(out.values(), key=lambda r: r["listed"])
+
+
+def collect_listings(path=None):
+    """Grey market price and listing result of every past IPO the tracker shows, mainboard and SME. The tracker
+    lists at most 100 a year, so new rows are added to the saved ones instead of replacing them."""
+    path = path or LISTINGS
+    saved = {r["slug"]: r for r in load_listings(path)}
+    for rec in _load().values():
+        r = rec["row"]
+        saved.setdefault(r["slug"], _listing_row(r, False))
+    for kind in ("ipo", "sme"):
+        for r in history((2023,) + YEARS, kind):
+            saved[r["slug"]] = _listing_row(r, kind == "sme")
+    rows = sorted((r for r in saved.values() if r["gmp_pct"] is not None and r["gain"] is not None),
+                  key=lambda r: (r["listed"], r["slug"]))
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(rows, f, ensure_ascii=False)
+    return rows
+
+
+def _listing_row(r, sme):
+    return dict(slug=r["slug"], name=r["name"], listed=r["listed"], sme=sme, gmp_pct=r["gmp_pct"],
+                gain=r["listing_gain_pct"])
+
+
+def load_listings(path=None):
+    path = path or LISTINGS
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
 
 
 def _load():
@@ -307,7 +339,8 @@ def export_public(path=PUBLIC):
                  ltp_return=r["ltp_return"], ltp_excess=None if r.get("ltp_excess") is None else round(r["ltp_excess"], 2))
             for r in sorted(scored, key=lambda r: r["listed"], reverse=True)]
     out = dict(generated=date.today().isoformat(), summary=summary(scored), holdout=holdout(scored),
-               walk_forward=saved["test"] if saved else None, rows=rows)
+               walk_forward=model.combined_test(saved) if saved else None,
+               walk_forward_sme=saved.get("listing_test_sme") if saved else None, rows=rows)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, default=float)
     return out
@@ -318,6 +351,9 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "report"
     if cmd == "collect":
         collect()
+    elif cmd == "listings":
+        rows = collect_listings()
+        print(f"{len(rows)} past listings saved, {sum(r['sme'] for r in rows)} of them SME")
     elif cmd == "export":
         out = export_public()
         print(f"Wrote {PUBLIC}: {len(out['rows'])} past IPOs")

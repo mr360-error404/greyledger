@@ -5,6 +5,7 @@ __pycache__/
 
 # Scraped history of past IPOs: kept private, only the trained model (data/model.pkl) is published
 data/backtest_data.json
+data/listing_history.json
 data/collect.log
 
 # Posts read from my own logged-in X/Instagram feed
