@@ -719,9 +719,17 @@
   "gain": 46.4,
   "first_seen": "2026-12-12T10:22+05:30"
  },
+ "mehta-hitech-ipo": {
+  "gain": 12.5,
+  "first_seen": "2026-12-15T10:59+05:30"
+ },
  "midwest-ipo": {
   "gain": 9.39,
   "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "milestone-gears-ipo": {
+  "gain": 2.25,
+  "first_seen": "2026-12-15T10:59+05:30"
  },
  "milky-mist-dairy-food-ipo": {
   "gain": 17.86,
@@ -746,6 +754,10 @@
  "monomark-engineering-ipo": {
   "gain": 18.46,
   "first_seen": "2026-12-09T11:53:54Z"
+ },
+ "mother-agri-food-ipo": {
+  "gain": 7.14,
+  "first_seen": "2026-12-15T10:59+05:30"
  },
  "mukka-proteins-ipo": {
   "gain": 42.86,
