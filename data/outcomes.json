@@ -639,6 +639,10 @@
   "gain": 35.8,
   "first_seen": "2026-12-12T10:22+05:30"
  },
+ "lalbaba-engineering-ipo": {
+  "gain": 25.6,
+  "first_seen": "2026-12-17T12:15+05:30"
+ },
  "lalithaa-jewellery-mart-ipo": {
   "gain": 31.84,
   "first_seen": "2026-12-12T10:22+05:30"
@@ -1034,6 +1038,10 @@
  "snapdeal-ipo": {
   "gain": -11.5,
   "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "social-worth-technologies-ipo": {
+  "gain": -0.59,
+  "first_seen": "2026-12-17T12:15+05:30"
  },
  "solarworld-energy-ipo": {
   "gain": 10.68,
