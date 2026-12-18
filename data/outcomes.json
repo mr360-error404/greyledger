@@ -139,6 +139,10 @@
   "gain": 13.66,
   "first_seen": "2026-12-12T10:22+05:30"
  },
+ "atomberg-technologies-ipo": {
+  "gain": 30.71,
+  "first_seen": "2026-12-18T11:18+05:30"
+ },
  "augmont-enterprises-ipo": {
   "gain": 21.95,
   "first_seen": "2026-12-12T10:22+05:30"
@@ -438,6 +442,10 @@
  "gopal-namkeen-ipo": {
   "gain": -12.47,
   "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "govindah-nutrition-ipo": {
+  "gain": -20.0,
+  "first_seen": "2026-12-18T11:18+05:30"
  },
  "gpt-healthcare-ipo": {
   "gain": 15.59,
@@ -834,6 +842,10 @@
  "oswal-pumps-ipo": {
   "gain": 3.26,
   "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "oyo-ipo": {
+  "gain": 3.85,
+  "first_seen": "2026-12-18T11:18+05:30"
  },
  "p-n-gadgil-jewellers-ipo": {
   "gain": 72.92,
