@@ -79,9 +79,17 @@
   "gain": 0.0,
   "first_seen": "2026-12-12T10:22+05:30"
  },
+ "amagi-media-labs-ipo": {
+  "gain": -11.91,
+  "first_seen": "2026-12-19T16:31+05:30"
+ },
  "amanta-healthcare-ipo": {
   "gain": 7.14,
   "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "amir-chand-jagdish-kumar-ipo": {
+  "gain": -5.66,
+  "first_seen": "2026-12-19T16:31+05:30"
  },
  "anand-rathi-stock-brokers-ipo": {
   "gain": 4.35,
@@ -151,9 +159,17 @@
   "gain": 13.58,
   "first_seen": "2026-12-12T10:22+05:30"
  },
+ "aye-finance-ipo": {
+  "gain": 0.0,
+  "first_seen": "2026-12-19T16:31+05:30"
+ },
  "baazar-style-retail-ipo": {
   "gain": 0.0,
   "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "bagmane-reit": {
+  "gain": 3.5,
+  "first_seen": "2026-12-19T16:31+05:30"
  },
  "bajaj-housing-finance-ipo": {
   "gain": 114.29,
@@ -170,6 +186,10 @@
  "belrise-industries-ipo": {
   "gain": 11.11,
   "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "bharat-coking-coal-ipo": {
+  "gain": 95.65,
+  "first_seen": "2026-12-19T16:31+05:30"
  },
  "bharat-highways-invit": {
   "gain": 1.1,
@@ -235,6 +255,10 @@
   "gain": -0.88,
   "first_seen": "2026-12-12T10:22+05:30"
  },
+ "capital-infra-trust-invit": {
+  "gain": 0.0,
+  "first_seen": "2026-12-19T16:31+05:30"
+ },
  "capital-sfb-ipo": {
   "gain": -8.07,
   "first_seen": "2026-12-12T10:22+05:30"
@@ -246,6 +270,18 @@
  "ceigall-india-ipo": {
   "gain": 4.49,
   "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "central-mine-planning-design-institute-ipo": {
+  "gain": -6.98,
+  "first_seen": "2026-12-19T16:31+05:30"
+ },
+ "citius-transnet-invit-ipo": {
+  "gain": 4.6,
+  "first_seen": "2026-12-19T16:31+05:30"
+ },
+ "clean-max-enviro-energy-solutions-ipo": {
+  "gain": -8.83,
+  "first_seen": "2026-12-19T16:31+05:30"
  },
  "cloud-interiors-ipo": {
   "gain": -4.55,
@@ -299,6 +335,10 @@
   "gain": -1.48,
   "first_seen": "2026-12-12T10:22+05:30"
  },
+ "denta-water-ipo": {
+  "gain": 10.54,
+  "first_seen": "2026-12-19T16:31+05:30"
+ },
  "dev-accelerator-ipo": {
   "gain": 0.0,
   "first_seen": "2026-12-12T10:22+05:30"
@@ -310,6 +350,10 @@
  "diffusion-engineers-ipo": {
   "gain": 15.18,
   "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "dr-agarwals-healthcare-ipo": {
+  "gain": 0.0,
+  "first_seen": "2026-12-19T16:31+05:30"
  },
  "eaaa-india-alternatives-ipo": {
   "gain": 0.63,
@@ -379,6 +423,10 @@
   "gain": 0.52,
   "first_seen": "2026-12-03T15:13:42Z"
  },
+ "fractal-analytics-ipo": {
+  "gain": -2.67,
+  "first_seen": "2026-12-19T16:31+05:30"
+ },
  "fujiyama-power-systems-ipo": {
   "gain": -3.51,
   "first_seen": "2026-12-12T10:22+05:30"
@@ -402,6 +450,10 @@
  "garuda-construction-and-engineering-ipo": {
   "gain": 10.53,
   "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "gaudium-ivf-ipo": {
+  "gain": 5.06,
+  "first_seen": "2026-12-19T16:31+05:30"
  },
  "gem-aromatics-ipo": {
   "gain": 2.49,
@@ -454,6 +506,10 @@
  "groww-ipo": {
   "gain": 12.0,
   "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "gsp-crop-ipo": {
+  "gain": 2.5,
+  "first_seen": "2026-12-19T16:31+05:30"
  },
  "gujarat-kidney-and-super-speciality-ipo": {
   "gain": 5.26,
@@ -519,6 +575,10 @@
   "gain": -8.86,
   "first_seen": "2026-12-12T10:22+05:30"
  },
+ "indo-farm-equipment-ipo": {
+  "gain": 19.07,
+  "first_seen": "2026-12-19T16:31+05:30"
+ },
  "indo-mim-ipo": {
   "gain": 44.33,
   "first_seen": "2026-12-12T10:22+05:30"
@@ -526,6 +586,10 @@
  "indogulf-cropsciences-ipo": {
   "gain": 0.0,
   "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "innovision-limited-ipo": {
+  "gain": -9.88,
+  "first_seen": "2026-12-19T16:31+05:30"
  },
  "integris-medtech-ipo": {
   "gain": 1.69,
@@ -658,6 +722,10 @@
  "laser-power-infra-ipo": {
   "gain": 16.82,
   "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "laxmi-dental-ipo": {
+  "gain": 26.64,
+  "first_seen": "2026-12-19T16:31+05:30"
  },
  "laxmi-india-finance-ipo": {
   "gain": -12.96,
@@ -827,6 +895,18 @@
   "gain": -39.63,
   "first_seen": "2026-12-12T10:22+05:30"
  },
+ "om-power-transmission-ipo": {
+  "gain": 1.71,
+  "first_seen": "2026-12-19T16:31+05:30"
+ },
+ "omnitech-engineering-ipo": {
+  "gain": -11.01,
+  "first_seen": "2026-12-19T16:31+05:30"
+ },
+ "onemi-technology-ipo": {
+  "gain": 11.11,
+  "first_seen": "2026-12-19T16:31+05:30"
+ },
  "orient-cables-ipo": {
   "gain": 65.44,
   "first_seen": "2026-12-12T10:22+05:30"
@@ -879,9 +959,17 @@
   "gain": 31.58,
   "first_seen": "2026-12-12T10:22+05:30"
  },
+ "pngs-reva-ipo": {
+  "gain": -2.85,
+  "first_seen": "2026-12-19T16:31+05:30"
+ },
  "popular-vehicles-services-ipo": {
   "gain": -1.97,
   "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "powerica-ipo": {
+  "gain": -7.34,
+  "first_seen": "2026-12-19T16:31+05:30"
  },
  "pranav-constructions-ipo": {
   "gain": 33.06,
@@ -903,6 +991,10 @@
   "gain": 0.0,
   "first_seen": "2026-12-12T10:22+05:30"
  },
+ "propshare-celestia-scheme-ipo": {
+  "gain": -4.77,
+  "first_seen": "2026-12-19T16:31+05:30"
+ },
  "propshare-titania-scheme-sm-reit-ipo": {
   "gain": 0.0,
   "first_seen": "2026-12-12T10:22+05:30"
@@ -915,6 +1007,10 @@
   "gain": -6.96,
   "first_seen": "2026-12-12T10:22+05:30"
  },
+ "quadrant-future-tek-ipo": {
+  "gain": 27.59,
+  "first_seen": "2026-12-19T16:31+05:30"
+ },
  "quality-power-ipo": {
   "gain": 1.18,
   "first_seen": "2026-12-12T10:22+05:30"
@@ -922,6 +1018,14 @@
  "r-k-swamy-ipo": {
   "gain": -13.19,
   "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "raajmarg-infra-investment-trust-ipo": {
+  "gain": 7.0,
+  "first_seen": "2026-12-19T16:31+05:30"
+ },
+ "rajputana-stainless-ipo": {
+  "gain": 0.0,
+  "first_seen": "2026-12-19T16:31+05:30"
  },
  "rashi-peripherals-ipo": {
   "gain": 9.16,
@@ -963,6 +1067,10 @@
   "gain": 18.4,
   "first_seen": "2026-12-12T10:22+05:30"
  },
+ "sai-parenterals-ipo": {
+  "gain": 2.04,
+  "first_seen": "2026-12-19T16:31+05:30"
+ },
  "sambhv-steel-tubes-ipo": {
   "gain": 34.15,
   "first_seen": "2026-12-12T10:22+05:30"
@@ -987,6 +1095,10 @@
   "gain": 0.0,
   "first_seen": "2026-12-12T10:22+05:30"
  },
+ "sedemac-mechatronics-ipo": {
+  "gain": 13.54,
+  "first_seen": "2026-12-19T16:31+05:30"
+ },
  "senores-pharmaceuticals-ipo": {
   "gain": 53.45,
   "first_seen": "2026-12-12T10:22+05:30"
@@ -998,6 +1110,10 @@
  "sfc-environmental-technologies-ipo": {
   "gain": 7.61,
   "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "shadowfax-technologies-ipo": {
+  "gain": -9.19,
+  "first_seen": "2026-12-19T16:31+05:30"
  },
  "shah-investors-home-ipo": {
   "gain": 2.4,
@@ -1018,6 +1134,10 @@
  "shree-balajee-tapes-packaging-ipo": {
   "gain": 0.0,
   "first_seen": "2026-12-11T06:02:40Z"
+ },
+ "shree-ram-twistex-ipo": {
+  "gain": -34.62,
+  "first_seen": "2026-12-19T16:31+05:30"
  },
  "shree-siddhivinayak-greentech-industries-ipo": {
   "gain": -0.7,
@@ -1078,6 +1198,14 @@
  "ss-retail-ipo": {
   "gain": 47.17,
   "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "stallion-india-ipo": {
+  "gain": 33.33,
+  "first_seen": "2026-12-19T16:31+05:30"
+ },
+ "standard-glass-lining-ipo": {
+  "gain": 22.86,
+  "first_seen": "2026-12-19T16:31+05:30"
  },
  "stanley-lifestyles-ipo": {
   "gain": 34.13,
