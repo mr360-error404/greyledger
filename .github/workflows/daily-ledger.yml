@@ -28,7 +28,7 @@ concurrency: ledger         # never two runs appending at once
 jobs:
   log:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 100   # usually 4 min, but slow source sites have pushed some runs past 40
     steps:
       - uses: actions/checkout@v5
         with:
