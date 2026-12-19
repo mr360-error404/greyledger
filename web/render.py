@@ -655,6 +655,9 @@ def method(bt):
     <li><b>Sharper odds, wider SME ranges.</b> From 15 December 2026, IPOs with a weak or negative grey market price get
     a lower chance of a gain, and SME IPOs get a wider range of their own, never above +90%, the most an SME has been
     allowed to list at since July 2024. Earlier predictions are left as they were.</li>
+    <li><b>A two-day gap.</b> From 17 December 2026 (11:00 IST) to 19 December (12:00 IST) our main grey market source
+    changed its page and the readings saved in that window had no price and no listing date. They stay in the record
+    but are not scored; each IPO is judged on its last good call before listing. A backup source now covers such gaps.</li>
     <li>2024–26 was mostly a rising market. A long slump could behave differently.</li>
     <li>The grey market is unofficial and can be pushed around, especially for small SME issues.</li>
     <li>Older IPOs lack the institution / retail subscription split, so that part is tested on fewer cases.</li>

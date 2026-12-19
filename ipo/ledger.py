@@ -26,6 +26,15 @@ RESULTS = os.path.join(os.path.dirname(backtest.DATA), "outcomes.json")  # listi
 GENESIS = "0" * 64
 LIVE = ("Upcoming", "Open", "Closed", "Allotted")
 MIN_GAP_HOURS = 3      # don't log the same IPO again within this many hours
+# Runs made while the main source was misread. Those entries stay in the ledger (it is never edited) but are
+# not scored: they carry no grey market price and no listing date, so they could even outrank a call made
+# before listing. 17 Dec 2026: the source hid its GMP column; fixed 19 Dec.
+OUTAGES = (("2026-12-17T11:00:00+05:30", "2026-12-19T12:00:00+05:30"),)
+
+
+def _in_outage(logged_at):
+    t = datetime.fromisoformat(logged_at)
+    return any(datetime.fromisoformat(a) <= t < datetime.fromisoformat(b) for a, b in OUTAGES)
 LISTING_HOUR = 9       # listings start trading around 10:00 IST; predictions must be logged before 09:00
 
 
@@ -237,7 +246,7 @@ def scored(rows=None, actual=None):
     actual = outcomes() if actual is None else actual
     latest = {}
     for rec in rows:
-        if rec.get("kind") != "prediction":
+        if rec.get("kind") != "prediction" or _in_outage(rec["logged_at"]):
             continue
         day = _day(rec.get("listing_day")) if rec.get("listing_day") else None
         if day and not _before_listing(rec["logged_at"], day):

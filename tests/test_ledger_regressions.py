@@ -351,3 +351,19 @@ class BackupSourceTests(unittest.TestCase):
     def test_saved_price_too_old_is_not_used(self):
         log = [dict(slug="atomberg-technologies-ipo", logged_at="2026-12-08T08:00:00+05:30", gmp_pct=20.0)]
         self.assertIsNone(self.live(ipp="<html></html>", entries=log)[0]["gmp_pct"])
+
+
+class OutageTests(unittest.TestCase):
+    """Atomberg, 18 Dec 2026: misread entries from the outage outranked its real call made before listing."""
+
+    def test_outage_entries_are_not_scored(self):
+        good = dict(kind="prediction", slug="a", name="A", logged_at="2026-12-17T08:48:00+05:30",
+                    listing_day="2026-12-18", gmp_pct=38.58, listing=dict(label="Moderate", score=60),
+                    model=dict(gain_mid=38.58, gain_low=12, gain_high=59, p_positive=0.97, call="up"))
+        bad = dict(good, logged_at="2026-12-18T07:52:00+05:30", listing_day=None, gmp_pct=None,
+                   listing=dict(label="Not enough data", score=None),
+                   model=dict(gain_mid=None, gain_low=None, gain_high=None, p_positive=None, call=None))
+        row = ledger.scored([good, bad], {"a": 30.71})[0]
+        self.assertEqual((row["logged_at"], row["direction_ok"], row["inside"]), (good["logged_at"], True, True))
+        after = dict(bad, logged_at="2026-12-19T13:00:00+05:30")
+        self.assertEqual(ledger.scored([good, after], {"a": 30.71})[0]["logged_at"], after["logged_at"])
