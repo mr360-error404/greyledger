@@ -29,27 +29,32 @@ def _pct(text):
 
 
 def history(years=YEARS, kind="ipo"):
-    """Listed IPOs with final GMP and real outcomes (investorgain GMP tracker). kind: 'ipo' (mainboard) or 'sme'."""
+    """Listed IPOs with real outcomes (investorgain GMP tracker). kind: 'ipo' (mainboard) or 'sme'.
+
+    Since 17 Dec 2026 the tracker no longer shows the final GMP to visitors, so newer rows come back with
+    gmp None (model training skips those); our own ledger holds the pre-listing GMP from then on."""
     out = {}
     for y in years:
         html = fetch.get(f"{market.IG}/report/ipo-gmp-performance-tracker/377/{kind}/?year={y}", ttl=86400)
-        for tr in BeautifulSoup(html, "html.parser").select("table tr"):
-            c = tr.find_all("td")
-            a = c[0].find("a", href=re.compile(r"^/gmp/[^/]+/\d+/")) if len(c) >= 11 else None
-            if not a:
+        for r in market._report_rows(html):
+            m = re.match(r"/gmp/([^/]+)/(\d+)/", r.get("~URLRewrite_Folder_Name") or "")
+            if not m:
                 continue
-            slug, ig_id = re.match(r"/gmp/([^/]+)/(\d+)/", a["href"]).groups()
-            t = [x.get_text(" ", strip=True) for x in c]
+            slug, ig_id = m.groups()
             try:
-                listed = datetime.strptime(t[2], "%d-%b-%y").date().isoformat()
+                listed = datetime.strptime(r.get("Listing Dt", ""), "%d-%b-%y").date().isoformat()
             except ValueError:
                 continue
-            price, gmp = num(t[6]), num(t[5])
+            text = {k: BeautifulSoup(str(r.get(k) or ""), "html.parser").get_text(" ", strip=True) for k in r}
+            price = num(text.get("Price"))
+            gmp = num(text["GMP"]) if text.get("GMP") else None
             out[slug] = dict(
-                name=a.get_text(strip=True), slug=slug, ig_id=ig_id, symbol=t[1].split(",")[0].strip(),
-                listed=listed, size_cr=num(t[3]), subscription=num(t[4]), gmp=gmp, price=price,
+                name=text.get("IPO", "").strip(), slug=slug, ig_id=ig_id,
+                symbol=text.get("Symbol", "").split(",")[0].strip(),
+                listed=listed, size_cr=num(text.get("Size")), subscription=num(text.get("Sub")), gmp=gmp, price=price,
                 gmp_pct=gmp / price * 100 if gmp is not None and price else None,
-                listing_gain_pct=_pct(t[8]), close_gain_pct=_pct(t[9]), ltp_return_pct=_pct(t[10]))
+                listing_gain_pct=_pct(text.get("Listing Price", "")), close_gain_pct=_pct(text.get("Listing Day Close", "")),
+                ltp_return_pct=_pct(text.get("Closing Price (LTP)", "")))
     return sorted(out.values(), key=lambda r: r["listed"])
 
 
@@ -63,6 +68,8 @@ def collect_listings(path=None):
         saved.setdefault(r["slug"], _listing_row(r, False))
     for kind in ("ipo", "sme"):
         for r in history((2023,) + YEARS, kind):
+            if r["gmp_pct"] is None and saved.get(r["slug"], {}).get("gmp_pct") is not None:
+                continue    # the tracker hides GMP since Dec 2026; keep the price saved earlier
             saved[r["slug"]] = _listing_row(r, kind == "sme")
     rows = sorted((r for r in saved.values() if r["gmp_pct"] is not None and r["gain"] is not None),
                   key=lambda r: (r["listed"], r["slug"]))
