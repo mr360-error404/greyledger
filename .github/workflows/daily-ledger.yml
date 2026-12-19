@@ -64,9 +64,23 @@ jobs:
           git commit -m "Ledger: predictions logged $(TZ=Asia/Kolkata date '+%Y-%m-%d %H:%M IST')"
           git pull --rebase --quiet && git push
 
+      - name: Check the grey market prices came through
+        # On 17 Dec 2026 the source hid its GMP column and every IPO quietly showed "no GMP" for two days.
+        # Failing here makes GitHub e-mail the owner; the entries above are already saved.
+        run: |
+          python - <<'PY'
+          import json, sys
+          rows = json.load(open("data/site_snapshot.json", encoding="utf-8"))["ipos"]
+          live = [r for r in rows if r.get("status") in ("Open", "Closed", "Allotted") and r.get("price")]
+          priced = [r for r in live if r.get("gmp_pct") is not None]
+          print(f"{len(priced)} of {len(live)} live IPOs have a grey market price")
+          sys.exit(1 if len(live) >= 4 and not priced else 0)
+          PY
+
   publish:
     # Pushes made by this job don't trigger other workflows, so publish the website from here.
     needs: log
+    if: ${{ !cancelled() }}   # still publish when only the GMP check above fails
     permissions:
       contents: read
       pages: write

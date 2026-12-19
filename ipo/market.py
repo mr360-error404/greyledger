@@ -1,4 +1,5 @@
 """IPO list, GMP, company details and subscription from investorgain.com / chittorgarh.com."""
+import json
 import re
 from datetime import date, datetime
 
@@ -55,47 +56,76 @@ def _gmp(text):
     return num(m.group(1)), float(p.group(1)) if p else None
 
 
+def _report_rows(html):
+    """The rows behind the live report. Since 17 Dec 2026 the page no longer shows a GMP column to visitors,
+    but the data it is drawn from still carries the current premium as '~gmp_percent_calc'."""
+    parts = [json.loads(x) for x in re.findall(r'self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)', html)]
+    payload = "".join(parts)
+    m = re.search(r'"reportTableData"\s*:\s*', payload)
+    if not m:
+        raise ValueError("investorgain live report: row data not found (page layout changed?)")
+    rows, _ = json.JSONDecoder().raw_decode(payload, m.end())
+    return rows
+
+
+def _row_gmp(r, price):
+    """(rupees, %) from the hidden fields. No issue price yet, or never quoted: no GMP."""
+    pct, top = num(r.get("~gmp_percent_calc")), num(r.get("~max_gmp1"))
+    if not price or pct is None:
+        return None, None
+    if pct == 0 and not top:
+        return None, None
+    return round(pct * price / 100, 1), pct
+
+
 def list_ipos(include_sme=False):
     """Recent, open and upcoming IPOs from the investorgain live GMP report."""
-    soup = BeautifulSoup(get(f"{IG}/report/ipo-gmp-live/331/", ttl=1800), "html.parser")
     out = []
-    for tr in soup.select("table tr"):
-        tds = tr.find_all("td")
-        if len(tds) < 12:
-            continue
-        a = tds[0].find("a", href=re.compile(r"^/gmp/[^/]+/\d+/"))
+    for r in _report_rows(get(f"{IG}/report/ipo-gmp-live/331/", ttl=1800)):
+        cell = BeautifulSoup(r.get("Name") or "", "html.parser")
+        a = cell.find("a", href=re.compile(r"^/gmp/[^/]+/\d+/"))
         if not a:
             continue
-        badges = [b.get_text(strip=True) for b in tds[0].select("span.badge")]
+        badges = [b.get_text(strip=True) for b in cell.select("span.badge")]
         sme = any("SME" in b for b in badges)
         if sme and not include_sme:
             continue
         slug, ig_id = re.match(r"/gmp/([^/]+)/(\d+)/", a["href"]).groups()
         status = next((STATUS[b] for b in reversed(badges) if b in STATUS), "")
         listing_price = listing_gain = None
-        cf = tds[0].select_one("[data-cfemail]")
-        if cf:
-            listing_price = num(_cf_decode(cf["data-cfemail"]).split("@")[-1])
-            p = PCT_RE.search(tds[0].get_text(" ", strip=True))
+        text = cell.get_text(" ", strip=True)
+        cf = cell.select_one("[data-cfemail]")
+        lp = re.search(r"L@\s*([\d.,]+)", _cf_decode(cf["data-cfemail"]) if cf else text)
+        if lp:
+            listing_price = num(lp.group(1))
+            p = PCT_RE.search(text)
             listing_gain = float(p.group(1)) if p else None
             status = "Listed"
-        gmp, gmp_pct = _gmp(tds[1].get_text(" ", strip=True))
+        price = num(r.get("Price (₹)")) or None
+        gmp, gmp_pct = _row_gmp(r, price)
+        sub = r.get("Sub")
         out.append(dict(
             name=a.get("title") or a.get_text(strip=True), slug=slug, ig_id=ig_id, sme=sme,
             status=status or "Unknown", gmp=gmp, gmp_pct=gmp_pct,
-            subscription=num(tds[3].get_text()), price=num(tds[4].get_text()),
-            size_cr=num(tds[5].get_text()), lot=num(tds[6].get_text()),
-            open=_date(tds[7]), close=_date(tds[8]), allotment=_date(tds[9]), listing=_date(tds[10]),
-            listing_price=listing_price, listing_gain_pct=listing_gain,
-            updated=tds[11].get_text(strip=True),
+            subscription=num(sub) if sub not in (None, "", "-") else None, price=price,
+            size_cr=num(BeautifulSoup(r.get("IPO Size") or "", "html.parser").get_text()), lot=num(r.get("Lot")),
+            open=_cell(r.get("Open")), close=_cell(r.get("Close")), allotment=_cell(r.get("BoA Dt")),
+            listing=_cell(r.get("Listing")), listing_price=listing_price, listing_gain_pct=listing_gain,
+            updated=BeautifulSoup(r.get("Updated-On") or "", "html.parser").get_text(strip=True),
         ))
         if out[-1]["status"] == "Unknown":
             out[-1]["status"] = _status_from_dates(out[-1])
     return out
 
 
+def _cell(v):
+    t = BeautifulSoup(v or "", "html.parser").get_text(" ", strip=True).split(" GMP")[0].strip()
+    return None if t in ("", "--", "-") else t
+
+
 def gmp_trend(slug, ig_id):
-    """Day-wise GMP history, oldest first."""
+    """Day-wise GMP history, oldest first. Since 17 Dec 2026 this page sends visitors to the details page,
+    so this usually comes back empty; pipeline.gmp_history() then rebuilds it from our own ledger."""
     soup = BeautifulSoup(get(f"{IG}/gmp/{slug}/{ig_id}/", ttl=1800), "html.parser")
     for tb in soup.find_all("table"):
         rows = tb.find_all("tr")

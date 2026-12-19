@@ -16,7 +16,8 @@ def analyze(ipo, include_social=True, transcripts=True, manual_text=""):
     res["details"] = det = safe("Company details", lambda: market.company_details(ipo["slug"]), {})
     res["subscription"] = safe("Subscription", lambda: market.subscription(ipo["slug"], det["chit_id"])
                                if det.get("chit_id") else {}, {})
-    res["gmp_trend"] = safe("GMP trend", lambda: market.gmp_trend(ipo["slug"], ipo["ig_id"]), [])
+    res["gmp_trend"] = safe("GMP trend", lambda: market.gmp_trend(ipo["slug"], ipo["ig_id"]), []) \
+        or safe("GMP trend (own log)", lambda: gmp_history(ipo), [])
     if include_social:
         saved = safe("Saved X/Instagram posts", lambda: social.saved_posts(ipo["slug"]), {})
         res["social_saved_at"] = saved.get("collected")
@@ -29,6 +30,23 @@ def analyze(ipo, include_social=True, transcripts=True, manual_text=""):
                                    safe("Instagram (web search)", lambda: social.instagram_posts(ipo["name"]), [])),
         )
     return rescore(res, manual_text)
+
+
+def gmp_history(ipo, rows=None):
+    """Day-wise GMP rebuilt from our own ledger (last logged value of each day) plus today's live value.
+
+    The source stopped showing its day-by-day GMP table to visitors on 17 Dec 2026; we have logged the
+    premium several times a day since November, so the history is ours to rebuild."""
+    from datetime import datetime
+    from . import ledger
+    days = {}
+    for rec in ledger.entries() if rows is None else rows:
+        if rec.get("slug") == ipo["slug"] and rec.get("gmp_pct") is not None:
+            d = datetime.fromisoformat(rec["logged_at"])
+            days[d.date()] = rec["gmp_pct"]
+    if ipo.get("gmp_pct") is not None:
+        days[datetime.now(ledger.IST).date()] = ipo["gmp_pct"]
+    return [dict(date=f"{d.day}-{d:%b}", gmp=None, gmp_pct=v) for d, v in sorted(days.items())]
 
 
 def rescore(res, manual_text=""):

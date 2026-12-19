@@ -241,3 +241,55 @@ class NoGreyMarketPriceTests(unittest.TestCase):
     def test_price_brings_the_rating_back_even_at_zero(self):
         self.assertIn(self.listing(30.0)["label"], ("Good", "Moderate"))
         self.assertNotEqual(self.listing(0.0)["label"], "Not enough data")
+
+
+class LiveReportTests(unittest.TestCase):
+    """17 Dec 2026: investorgain hid its GMP column; the premium now comes from the page's row data."""
+
+    @staticmethod
+    def page(row):
+        payload = json.dumps({"initialTableResponse": {"msg": 1, "reportTableData": [row]}})
+        return f'<script>self.__next_f.push([1,{json.dumps(payload)}])</script>'
+
+    def row(self, **kw):
+        r = {"~max_gmp1": "65", "~gmp_percent_calc": "38.98", "Price (₹)": "127", "Sub": "132.64x",
+             "IPO Size": "&#8377;1,329.36 Cr", "Lot": "118", "Open": "11-Dec", "Close": "15-Dec", "BoA Dt": "16-Dec",
+             "Listing": "18-Dec", "Updated-On": "<small><b>18-Dec 9:37</b></small>",
+             "Name": '<a href="/gmp/atomberg-technologies-ipo/2101/" title="Atomberg Technologies">Atomberg</a>'
+                     '<span class="badge">IPO</span><span class="badge">C</span>'}
+        r.update(kw)
+        return r
+
+    def read(self, **kw):
+        from ipo import market
+        with patch.object(market, "get", return_value=self.page(self.row(**kw))):
+            return market.list_ipos(include_sme=True)[0]
+
+    def test_current_premium_not_the_peak(self):
+        r = self.read()
+        self.assertEqual((r["gmp"], r["gmp_pct"], r["price"], r["subscription"]), (49.5, 38.98, 127.0, 132.64))
+        self.assertEqual((r["open"], r["listing"], r["status"], r["size_cr"]), ("11-Dec", "18-Dec", "Closed", 1329.36))
+
+    def test_never_quoted_or_no_price_is_no_gmp(self):
+        self.assertIsNone(self.read(**{"~max_gmp1": "0", "~gmp_percent_calc": "0.00"})["gmp_pct"])
+        self.assertIsNone(self.read(**{"Price (₹)": "0", "~gmp_percent_calc": "0.00"})["gmp_pct"])
+        self.assertEqual(self.read(**{"~gmp_percent_calc": "0.00"})["gmp_pct"], 0.0)   # was quoted, fell to zero
+
+    def test_listing_result(self):
+        name = self.row()["Name"] + "<span><small><b>L@166.00 (30.71%)</b></small></span>"
+        r = self.read(Name=name)
+        self.assertEqual((r["status"], r["listing_price"], r["listing_gain_pct"]), ("Listed", 166.0, 30.71))
+
+    def test_layout_change_fails_loudly(self):
+        from ipo import market
+        with patch.object(market, "get", return_value="<html></html>"), self.assertRaises(ValueError):
+            market.list_ipos()
+
+    def test_history_rebuilt_from_own_log(self):
+        from ipo import pipeline
+        rows = [dict(slug="a", logged_at="2026-12-15T08:00:00+05:30", gmp_pct=20.0),
+                dict(slug="a", logged_at="2026-12-15T20:00:00+05:30", gmp_pct=22.0),
+                dict(slug="a", logged_at="2026-12-17T20:00:00+05:30", gmp_pct=None),
+                dict(slug="b", logged_at="2026-12-16T08:00:00+05:30", gmp_pct=5.0)]
+        h = pipeline.gmp_history(dict(slug="a", gmp_pct=None), rows)
+        self.assertEqual(h, [dict(date="15-Dec", gmp=None, gmp_pct=22.0)])
