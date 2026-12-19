@@ -31,6 +31,10 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
+        with:
+          # A queued run would otherwise start from the commit it was triggered on and then fail to push
+          # over the entries the run before it saved (19 Dec 2026). Runs never overlap, so take the latest.
+          ref: main
 
       - uses: actions/setup-python@v6
         with:
