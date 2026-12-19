@@ -125,7 +125,7 @@ def record(res, now=None):
         kind="prediction", logged_at=now.isoformat(timespec="seconds"), slug=ipo["slug"], name=ipo["name"],
         sme=bool(ipo.get("sme")), status=ipo["status"], price=ipo.get("price"), size_cr=ipo.get("size_cr"),
         open=ipo.get("open"), close=ipo.get("close"), listing_day=listing_day.isoformat() if listing_day else None,
-        gmp_pct=_r(ipo.get("gmp_pct")), subscription=ipo.get("subscription"),
+        gmp_pct=_r(ipo.get("gmp_pct")), gmp_source=ipo.get("gmp_source"), subscription=ipo.get("subscription"),
         listing=dict(label=sc["listing"]["label"], score=sc["listing"]["score"]),
         long_term=dict(label=sc["long_term"]["label"], score=sc["long_term"]["score"]),
         flags=sorted({t for k in ("listing", "long_term") for _, t in sc[k]["flags"]}),

@@ -46,7 +46,7 @@ with st.sidebar:
         st.cache_data.clear()
         st.session_state.pop("results", None)
         st.rerun()
-    st.caption("Sources: investorgain/chittorgarh (GMP, financials, subscription), Google News, Reddit, "
+    st.caption("Sources: investorgain/chittorgarh (GMP, financials, subscription; GMP backup: ipopremium), Google News, Reddit, "
                "YouTube, X and Instagram (free web search, plus posts saved from your own logged-in Chrome).")
     st.warning("Research aid only, not investment advice. GMP is unofficial and can be manipulated. "
                "Read the RHP before investing.")

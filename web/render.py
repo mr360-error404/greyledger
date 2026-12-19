@@ -151,6 +151,8 @@ def gmp_move(c):
     now = c.get("gmp_pct")
     if now is None:
         return ""
+    if c.get("gmp_asof"):   # both sources were down; this is the last price we logged
+        return f'<span class="sub">last seen {esc(c["gmp_asof"].replace("-", " "))}</span>'
     trend = c.get("gmp_trend") or []
     for t in reversed(trend):
         if t["date"] == trend[-1]["date"]:
@@ -659,7 +661,7 @@ def method(bt):
     <li>Public mood is read automatically from news and posts, so it can misread sarcasm or slang. It counts for little.</li>
   </ul>
   <h2>Data</h2>
-  <p>Grey market and subscription from investorgain and chittorgarh; company financials and broker reviews from chittorgarh;
+  <p>Grey market and subscription from investorgain and chittorgarh (grey market backup: ipopremium); company financials and broker reviews from chittorgarh;
   news from Google News; videos and transcripts from YouTube; posts from Reddit, X and Instagram. All public.
   The scraped history is not republished; only the results above are.</p>
 </div></section>

@@ -262,7 +262,8 @@ class LiveReportTests(unittest.TestCase):
 
     def read(self, **kw):
         from ipo import market
-        with patch.object(market, "get", return_value=self.page(self.row(**kw))):
+        with patch.object(market, "get", return_value=self.page(self.row(**kw))), \
+                patch.object(market, "_fill_saved"):
             return market.list_ipos(include_sme=True)[0]
 
     def test_current_premium_not_the_peak(self):
@@ -293,3 +294,60 @@ class LiveReportTests(unittest.TestCase):
                 dict(slug="b", logged_at="2026-12-16T08:00:00+05:30", gmp_pct=5.0)]
         h = pipeline.gmp_history(dict(slug="a", gmp_pct=None), rows)
         self.assertEqual(h, [dict(date="15-Dec", gmp=None, gmp_pct=22.0)])
+
+
+IPP_PAGE = """<table><tr><th>Company Name</th><th>Type</th><th>Unlisted Price (&#8377;)</th><th>Open</th><th>Close</th>
+<th>Price Band (&#8377;)</th><th>Listing Date</th></tr>
+<tr><td>Atomberg Technologies Ltd (MAINBOARD)</td><td>EQ</td><td>176.5</td><td>Dec 11, 2026</td><td>Dec 15, 2026</td>
+<td>120&ndash;127</td><td>Dec 18, 2026</td></tr>
+<tr><td>Quiet Co Ltd (BSE SME)</td><td>SME</td><td>50</td><td>Dec 11, 2026</td><td>Dec 15, 2026</td>
+<td>48&ndash;50</td><td>Dec 18, 2026</td></tr></table>"""
+
+
+class BackupSourceTests(unittest.TestCase):
+    """If the main source stops giving a GMP, the site falls back to ipopremium.in, then to our own log."""
+
+    def live(self, ipp=IPP_PAGE, entries=(), main_works=True):
+        from ipo import market
+        main = LiveReportTests.page(LiveReportTests().row(**{"~max_gmp1": "0", "~gmp_percent_calc": "0.00"}))
+
+        def get(url, **kw):
+            if "ipopremium" in url:
+                return ipp
+            if not main_works:
+                raise ConnectionError("down")
+            return main
+
+        now = datetime.fromisoformat("2026-12-14T12:00:00+05:30")
+        with patch.object(market, "get", side_effect=get), \
+                patch("ipo.ledger.entries", return_value=list(entries)), \
+                patch("ipo.market._status_from_dates", return_value="Closed"), \
+                patch("ipo.market.datetime", wraps=datetime) as clock:
+            clock.now.return_value = now
+            clock.strptime.side_effect = datetime.strptime
+            return market.list_ipos(include_sme=True)
+
+    def test_main_source_without_gmp_uses_backup(self):
+        r = self.live()[0]
+        self.assertEqual((r["gmp"], r["gmp_pct"], r["gmp_source"]), (49.5, 38.98, "ipopremium"))
+
+    def test_unchanged_price_counts_as_not_quoted(self):
+        from ipo import market
+        with patch.object(market, "get", return_value=IPP_PAGE):
+            quiet = [b for b in market.backup_gmp() if b["sme"]][0]
+        self.assertEqual((quiet["name"], quiet["price"], quiet["gmp_pct"]), ("Quiet Co", 50.0, None))
+
+    def test_main_source_down_builds_list_from_backup(self):
+        rows = self.live(main_works=False)
+        self.assertEqual([r["slug"] for r in rows], ["atomberg-technologies-ipo", "quiet-co-ipo"])
+        self.assertEqual((rows[0]["price"], rows[0]["listing"], rows[0]["gmp_source"]), (127.0, "18-Dec", "ipopremium"))
+
+    def test_both_down_uses_recent_saved_price_with_its_date(self):
+        log = [dict(slug="atomberg-technologies-ipo", logged_at="2026-12-12T08:00:00+05:30", gmp_pct=47.24)]
+        r = self.live(ipp="<html></html>", entries=log)[0]
+        self.assertEqual((r["gmp_pct"], r["gmp_source"], r["gmp_asof"]), (47.24, "saved", "12-Dec"))
+        self.assertIn("last seen 12 Dec", render.gmp_move(r))
+
+    def test_saved_price_too_old_is_not_used(self):
+        log = [dict(slug="atomberg-technologies-ipo", logged_at="2026-12-08T08:00:00+05:30", gmp_pct=20.0)]
+        self.assertIsNone(self.live(ipp="<html></html>", entries=log)[0]["gmp_pct"])

@@ -51,6 +51,7 @@ def compact(res):
         price=ipo.get("price"), size_cr=ipo.get("size_cr"), lot=ipo.get("lot"), open=ipo.get("open"),
         close=ipo.get("close"), allotment=ipo.get("allotment"), listing=ipo.get("listing"),
         listing_gain_pct=ipo.get("listing_gain_pct"), gmp_pct=_r(ipo.get("gmp_pct")), gmp=ipo.get("gmp"),
+        gmp_source=ipo.get("gmp_source"), gmp_asof=ipo.get("gmp_asof"),
         subscription=ipo.get("subscription"),
         verdict=dict(listing=_verdict(sc["listing"]), long_term=_verdict(sc["long_term"])),
         prediction=dict(gain_mid=_r(p.get("gain_mid")), gain_low=_r(p.get("gain_low")), gain_high=_r(p.get("gain_high")),

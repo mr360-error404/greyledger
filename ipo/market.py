@@ -79,7 +79,39 @@ def _row_gmp(r, price):
 
 
 def list_ipos(include_sme=False):
-    """Recent, open and upcoming IPOs from the investorgain live GMP report."""
+    """Recent, open and upcoming IPOs, with three layers so one broken source doesn't blank the site:
+
+    1. investorgain's live report (main source: list, dates, subscription, GMP);
+    2. ipopremium.in for the GMP when investorgain gives none for any live IPO, or for the whole list when
+       investorgain can't be read at all;
+    3. the last GMP we logged ourselves (up to 3 days old) when both fail, shown with its date.
+    Each row says where its GMP came from in 'gmp_source'."""
+    try:
+        out = _investorgain_list(include_sme)
+    except Exception as e:
+        out = _safe(lambda: backup_list(include_sme), [])
+        if not out:
+            raise e
+    if not _any_gmp(out):
+        _safe(lambda: _fill(out, backup_gmp(), "ipopremium"), None)
+    if not _any_gmp(out):
+        _safe(lambda: _fill_saved(out), None)
+    return out
+
+
+def _safe(fn, default):
+    try:
+        return fn()
+    except Exception:
+        return default
+
+
+def _any_gmp(rows):
+    live = [r for r in rows if r["status"] in ("Open", "Closed", "Allotted") and r.get("price")]
+    return not live or any(r.get("gmp_pct") is not None for r in live)
+
+
+def _investorgain_list(include_sme):
     out = []
     for r in _report_rows(get(f"{IG}/report/ipo-gmp-live/331/", ttl=1800)):
         cell = BeautifulSoup(r.get("Name") or "", "html.parser")
@@ -112,10 +144,105 @@ def list_ipos(include_sme=False):
             open=_cell(r.get("Open")), close=_cell(r.get("Close")), allotment=_cell(r.get("BoA Dt")),
             listing=_cell(r.get("Listing")), listing_price=listing_price, listing_gain_pct=listing_gain,
             updated=BeautifulSoup(r.get("Updated-On") or "", "html.parser").get_text(strip=True),
+            gmp_source="investorgain" if gmp_pct is not None else None,
         ))
         if out[-1]["status"] == "Unknown":
             out[-1]["status"] = _status_from_dates(out[-1])
     return out
+
+
+# ---------------------------------------------------------------- backup sources
+
+IPP = "https://www.ipopremium.in/"
+
+
+def _key(name):
+    """'Carlsberg India Ltd. (Mainboard)' and 'Carlsberg India' -> 'carlsberg india'."""
+    t = re.sub(r"\(.*?\)", " ", name.lower())
+    words = [w for w in re.split(r"[^a-z0-9]+", t) if w and w not in ("ltd", "limited", "the", "ipo")]
+    return " ".join(words[:2])
+
+
+def _ipp_date(t):
+    """'Dec 28, 2026' -> '28-Dec' (the format the main source uses)."""
+    try:
+        d = datetime.strptime(t.strip(), "%b %d, %Y")
+    except (AttributeError, ValueError):
+        return None
+    return f"{d.day}-{d:%b}"
+
+
+def backup_gmp():
+    """Current and recent IPOs from ipopremium.in. Its 'unlisted price' is issue price plus GMP; when it
+    equals the issue price we treat the IPO as not quoted, as the main source does."""
+    soup = BeautifulSoup(get(IPP, ttl=1800), "html.parser")
+    out = []
+    for tb in soup.find_all("table"):
+        rows = tb.find_all("tr")
+        head = [c.get_text(" ", strip=True) for c in rows[0].find_all(["th", "td"])] if rows else []
+        if "Company Name" not in head or not any("Unlisted" in h for h in head):
+            continue
+        col = {h.split(" (")[0]: i for i, h in enumerate(head)}
+        for tr in rows[1:]:
+            c = [x.get_text(" ", strip=True) for x in tr.find_all("td")]
+            if len(c) < len(head):
+                continue
+            name = c[col["Company Name"]]
+            band = re.findall(r"[\d.]+", c[col["Price Band"]].replace(",", ""))
+            price = float(band[-1]) if band else None
+            unlisted = num(c[col["Unlisted Price"]])
+            gmp = round(unlisted - price, 2) if unlisted is not None and price and unlisted != price else None
+            out.append(dict(name=re.sub(r"\s*\(.*$", "", name).replace(" Ltd.", "").replace(" Ltd", "").strip(),
+                            key=_key(name), sme=c[col["Type"]].upper() == "SME", price=price, gmp=gmp,
+                            gmp_pct=round(gmp / price * 100, 2) if gmp is not None else None,
+                            open=_ipp_date(c[col["Open"]]), close=_ipp_date(c[col["Close"]]),
+                            listing=_ipp_date(c[col["Listing Date"]])))
+        break
+    return out
+
+
+def _fill(rows, backup, source):
+    by_key = {b["key"]: b for b in backup}
+    for r in rows:
+        b = by_key.get(_key(r["name"]))
+        if b and r.get("gmp_pct") is None and b["gmp_pct"] is not None and r["status"] != "Listed":
+            r.update(gmp=b["gmp"], gmp_pct=b["gmp_pct"], gmp_source=source)
+
+
+def backup_list(include_sme=False):
+    """The live list built from ipopremium.in alone, for when investorgain can't be read at all."""
+    out = []
+    for b in backup_gmp():
+        if b["sme"] and not include_sme:
+            continue
+        slug = re.sub(r"[^a-z0-9]+", "-", b["name"].lower()).strip("-") + "-ipo"
+        r = dict(name=b["name"], slug=slug, ig_id=None, sme=b["sme"], status="Unknown", gmp=b["gmp"],
+                 gmp_pct=b["gmp_pct"], subscription=None, price=b["price"], size_cr=None, lot=None,
+                 open=b["open"], close=b["close"], allotment=None, listing=b["listing"], listing_price=None,
+                 listing_gain_pct=None, updated="", gmp_source="ipopremium" if b["gmp_pct"] is not None else None)
+        r["status"] = _status_from_dates(r)
+        if r["status"] != "Listed":
+            out.append(r)
+    return out
+
+
+def _fill_saved(rows, entries=None, now=None, max_days=3):
+    """Last resort: the most recent GMP we logged ourselves, if it is at most `max_days` old."""
+    from . import ledger
+    now = now or datetime.now(ledger.IST)
+    last = {}
+    for rec in ledger.entries() if entries is None else entries:
+        if rec.get("gmp_pct") is not None:
+            last[rec["slug"]] = rec
+    for r in rows:
+        rec = last.get(r["slug"])
+        if not rec or r.get("gmp_pct") is not None or r["status"] == "Listed":
+            continue
+        at = datetime.fromisoformat(rec["logged_at"])
+        if (now - at).days <= max_days:
+            pct = rec["gmp_pct"]
+            r.update(gmp=round(pct * r["price"] / 100, 1) if r.get("price") else None, gmp_pct=pct,
+                     gmp_source="saved", gmp_asof=f"{at.day}-{at:%b}")
 
 
 def _cell(v):

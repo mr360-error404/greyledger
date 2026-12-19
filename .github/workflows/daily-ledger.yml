@@ -70,6 +70,7 @@ jobs:
 
       - name: Check the grey market prices came through
         # On 17 Dec 2026 the source hid its GMP column and every IPO quietly showed "no GMP" for two days.
+        # Since then a backup source fills in (ipo/market.py list_ipos), so this mail means "repair when free".
         # Failing here makes GitHub e-mail the owner; the entries above are already saved.
         run: |
           python - <<'PY'
@@ -77,8 +78,10 @@ jobs:
           rows = json.load(open("data/site_snapshot.json", encoding="utf-8"))["ipos"]
           live = [r for r in rows if r.get("status") in ("Open", "Closed", "Allotted") and r.get("price")]
           priced = [r for r in live if r.get("gmp_pct") is not None]
-          print(f"{len(priced)} of {len(live)} live IPOs have a grey market price")
-          sys.exit(1 if len(live) >= 4 and not priced else 0)
+          main = [r for r in priced if r.get("gmp_source") == "investorgain"]
+          print(f"{len(priced)} of {len(live)} live IPOs have a grey market price, {len(main)} from the main source")
+          # The site keeps working from the backups, but the main source needs a look: fail so GitHub e-mails.
+          sys.exit(1 if len(live) >= 4 and not main else 0)
           PY
 
   publish:
