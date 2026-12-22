@@ -79,6 +79,10 @@
   "gain": 0.0,
   "first_seen": "2026-12-12T10:22+05:30"
  },
+ "alps-digital-devices-ipo": {
+  "gain": 0.0,
+  "first_seen": "2026-12-22T12:28+05:30"
+ },
  "amagi-media-labs-ipo": {
   "gain": -11.91,
   "first_seen": "2026-12-19T16:31+05:30"
@@ -322,6 +326,10 @@
  "dam-capital-advisors-ipo": {
   "gain": 38.87,
   "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "dasra-healthcare-ipo": {
+  "gain": -7.22,
+  "first_seen": "2026-12-22T12:28+05:30"
  },
  "dee-piping-systems-ipo": {
   "gain": 67.0,
@@ -811,6 +819,10 @@
   "gain": 12.5,
   "first_seen": "2026-12-15T10:59+05:30"
  },
+ "meta-tech-ventures-ipo": {
+  "gain": -20.0,
+  "first_seen": "2026-12-22T12:28+05:30"
+ },
  "midwest-ipo": {
   "gain": 9.39,
   "first_seen": "2026-12-12T10:22+05:30"
@@ -934,6 +946,10 @@
  "pace-digitek-ipo": {
   "gain": 2.74,
   "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "paptech-corp-ipo": {
+  "gain": 0.08,
+  "first_seen": "2026-12-22T12:28+05:30"
  },
  "paras-healthcare-ipo": {
   "gain": 3.9,
