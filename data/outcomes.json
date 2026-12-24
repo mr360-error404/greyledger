@@ -123,6 +123,10 @@
   "gain": 20.0,
   "first_seen": "2026-12-12T10:22+05:30"
  },
+ "appl-containers-ipo": {
+  "gain": 3.79,
+  "first_seen": "2026-12-24T12:05+05:30"
+ },
  "ardee-industries-ipo": {
   "gain": 35.85,
   "first_seen": "2026-12-12T10:22+05:30"
@@ -266,6 +270,10 @@
  "capital-sfb-ipo": {
   "gain": -8.07,
   "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "carlsberg-india-ipo": {
+  "gain": 19.76,
+  "first_seen": "2026-12-24T12:05+05:30"
  },
  "carraro-india-ipo": {
   "gain": -7.53,
@@ -527,6 +535,10 @@
   "gain": 0.0,
   "first_seen": "2026-12-14T15:14+05:30"
  },
+ "harit-industries-ipo": {
+  "gain": -5.0,
+  "first_seen": "2026-12-24T12:05+05:30"
+ },
  "hd-fire-protect-ipo": {
   "gain": 23.62,
   "first_seen": "2026-12-12T10:22+05:30"
@@ -558,6 +570,10 @@
  "horizon-industrial-parks-ipo": {
   "gain": 0.42,
   "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "hotel-polo-towers-ipo": {
+  "gain": -10.45,
+  "first_seen": "2026-12-24T12:05+05:30"
  },
  "hy-tech-engineers-ipo": {
   "gain": 41.51,
@@ -1322,6 +1338,10 @@
  "turtlemint-fintech-solutions-ipo": {
   "gain": -11.25,
   "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "ujin-pharma-ipo": {
+  "gain": 8.5,
+  "first_seen": "2026-12-24T12:05+05:30"
  },
  "unicommerce-esolutions-ipo": {
   "gain": 117.59,
