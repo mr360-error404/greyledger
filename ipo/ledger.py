@@ -25,6 +25,7 @@ LEDGER = os.path.join(os.path.dirname(backtest.DATA), "ledger.jsonl")
 RESULTS = os.path.join(os.path.dirname(backtest.DATA), "outcomes.json")  # listing results, kept for good
 GENESIS = "0" * 64
 LIVE = ("Upcoming", "Open", "Closed", "Allotted")
+MAX_BACKUP_LOOKUPS = 8  # result pages to read from the backup source in one run
 MIN_GAP_HOURS = 3      # don't log the same IPO again within this many hours
 # Runs made while the main source was misread. Those entries stay in the ledger (it is never edited) but are
 # not scored: they carry no grey market price and no listing date, so they could even outrank a call made
@@ -197,7 +198,7 @@ def _saved_results(path=None):
         return json.load(f)
 
 
-def keep_results(fresh, path=None, now=None):
+def keep_results(fresh, path=None, now=None, source=None):
     """Merge newly seen listing gains into the saved file and return slug -> gain for everything ever seen.
 
     The live IPO list only covers recent issues, so a listing result used to vanish once its IPO dropped off
@@ -209,13 +210,33 @@ def keep_results(fresh, path=None, now=None):
     added = False
     for slug, g in fresh.items():
         if g is not None and slug not in saved:
-            saved[slug] = dict(gain=g, first_seen=stamp)
+            saved[slug] = dict(gain=g, first_seen=stamp, **({"source": source} if source else {}))
             added = True
     if added:
         with open(path, "w", encoding="utf-8") as f:
             json.dump(dict(sorted(saved.items())), f, indent=1, ensure_ascii=False)
             f.write("\n")
     return {slug: v["gain"] for slug, v in saved.items()}
+
+
+def backup_results(known, rows=None, today=None):
+    """slug -> listing gain % from chittorgarh, for SME IPOs past their listing day with no result in `known`.
+
+    investorgain sometimes never posts a result (Sobo Films Holdings, listed 16 Dec 2026). SME IPOs trade on one
+    exchange, so both sites give the same opening price. Mainboard IPOs trade on two, and the sites can differ by
+    a point or two, enough to flip a close call, so those stay without a result rather than mix the two."""
+    today = (today or datetime.now(IST).date()).isoformat()
+    missing = [r for r in scored(rows, known) if r["actual"] is None and r.get("sme") and r.get("price")
+               and r.get("listing_day") and r["listing_day"] < today]
+    out = {}
+    for r in sorted(missing, key=lambda r: r["listing_day"], reverse=True)[:MAX_BACKUP_LOOKUPS]:
+        try:
+            g = market.backup_listing_gain(r["slug"], r["price"])
+        except Exception:
+            continue  # try again on the next run
+        if g is not None:
+            out[r["slug"]] = g
+    return out
 
 
 def outcomes():
@@ -237,7 +258,9 @@ def outcomes():
                 out[r["slug"]] = r["listing_gain_pct"]
     except Exception:
         pass
-    return keep_results(out)
+    known = keep_results(out)
+    extra = backup_results(known)
+    return keep_results(extra, source="chittorgarh") if extra else known
 
 
 def scored(rows=None, actual=None):

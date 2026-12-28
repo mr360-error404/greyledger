@@ -339,6 +339,23 @@ def company_details(slug):
     return d
 
 
+def recap_open(html, slug):
+    """Opening price from the 'Listing Day Recap' headline on an IPO's chittorgarh page, or None.
+    The headline must link to this IPO's own recap: the page also carries news about other IPOs."""
+    for a in BeautifulSoup(html, "html.parser").find_all("a", href=True):
+        if f"/post-listed-ipo/{slug}/" in a["href"]:
+            m = re.search(r"Listing Day Recap: Opened at ₹\s*(\d[\d,]*(?:\.\d+)?)", a.get("title") or a.get_text(" "))
+            if m:
+                return float(m.group(1).replace(",", ""))
+    return None
+
+
+def backup_listing_gain(slug, price):
+    """Listing gain % from chittorgarh, for an IPO whose result never appeared on investorgain. None if unknown."""
+    opened = recap_open(get(f"{CG}/ipo/{slug}/", ttl=6 * 3600), slug)
+    return round((opened / price - 1) * 100, 2) if opened and price else None
+
+
 SUB_KEYS = {"qualified": "qib", "non institutional": "nii", "retail": "retail",
             "employee": "employee", "total": "total"}
 
