@@ -125,11 +125,21 @@ def status_line(c):
 EARLY_DAYS = 2    # the chance of a gain was tested on grey market prices from the last 2 days before listing
 
 
+def today_ist():
+    return datetime.now(timezone(timedelta(hours=5, minutes=30))).date()
+
+
+def is_overdue(r, today=None):
+    """A saved call whose listing day has passed without a listing price: postponed, or missed by the source."""
+    d = (r.get("listing_day") or "")[:10]
+    return r.get("actual") is None and bool(d) and d < (today or today_ist()).isoformat()
+
+
 def days_to_listing(c, today=None):
     """Days until listing, or None if listed or not dated. Live dates look like '18-Dec' (no year)."""
     if c.get("status") == "Listed" or not c.get("listing"):
         return None
-    today = today or datetime.now(timezone(timedelta(hours=5, minutes=30))).date()
+    today = today or today_ist()
     for text, fmt in ((c["listing"][:10], "%Y-%m-%d"), (f"{c['listing']}-{today.year}", "%d-%b-%Y")):
         try:
             d = datetime.strptime(text, fmt).date()
@@ -282,12 +292,12 @@ def unchecked(r):
             if r.get("actual") is not None and r["model"].get("gain_mid") is None else "")
 
 
-def record_strip(rows, s):
+def record_strip(rows, s, today=None):
     """Home-page summary of the live track record: results checked so far, then the next ones due."""
     mark = lambda x: "" if x is None else ('<span class="ok">Right</span>' if x else '<span class="bad">Wrong</span>')
     done = [r for r in rows if r.get("actual") is not None]
     done.sort(key=lambda r: r.get("listing_day") or "", reverse=True)
-    due = sorted((r for r in rows if r.get("actual") is None), key=lambda r: r.get("listing_day") or "9999")
+    due = sorted((r for r in rows if r.get("actual") is None and not is_overdue(r, today)), key=lambda r: r.get("listing_day") or "9999")
     trs = "".join(f"""<tr>
   <td><a class="name" href="?ipo={esc(r['slug'])}" target="_self">{esc(r['name'])}</a><span class="sub">listed {esc(day(r.get('listing_day')))}</span></td>
   <td data-k="Listing-day rating" class="l">{rating(r['listing']['label'])}</td>
@@ -308,10 +318,11 @@ def record_strip(rows, s):
 </section></div>"""
 
 
-def scoreboard(rows, s, n_live):
+def scoreboard(rows, s, n_live, today=None):
     """Home-page headline: a cricket-style board of every call that has been checked, oldest first."""
     done = sorted((r for r in rows if r.get("actual") is not None), key=lambda r: (r.get("listing_day") or "", r["name"]))
-    due = sorted((r for r in rows if r.get("actual") is None and r.get("listing_day")), key=lambda r: r["listing_day"])
+    due = sorted((r for r in rows if r.get("actual") is None and r.get("listing_day") and not is_overdue(r, today)),
+                 key=lambda r: r["listing_day"])
     right = sum(1 for r in done if r.get("direction_ok") is True)
     wrong = sum(1 for r in done if r.get("direction_ok") is False)
     unchecked_n = len(done) - right - wrong
@@ -540,7 +551,7 @@ def track(rows, s, chain, board, senttest):
   <td data-k="Rating" class="l">{rating(r['listing']['label'])}</td>
   <td data-k="Expected" class="num">{expected(r)}</td>
   <td data-k="Chance of gain" class="num">{num(None if r['model'].get('p_positive') is None else r['model']['p_positive'] * 100, '{:.0f}%')}</td>
-  <td data-k="Actual" class="num">{pct(r.get('actual')) if r.get('actual') is not None else '<span class="muted">waiting</span>'}</td>
+  <td data-k="Actual" class="num">{pct(r.get('actual')) if r.get('actual') is not None else '<span class="muted">' + ("result missing" if is_overdue(r) else "waiting") + '</span>'}</td>
   <td data-k="In range">{mark(r.get('inside')) or unchecked(r)}</td>
   <td data-k="Our call">{call_cell(r) if r.get('actual') is not None else call_of(r['model'])}</td>
 </tr>""" for r in reversed(rows))
