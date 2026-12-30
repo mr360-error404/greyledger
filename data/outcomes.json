@@ -724,6 +724,10 @@
   "gain": 3.0,
   "first_seen": "2026-12-12T10:22+05:30"
  },
+ "krishna-buildspace-ipo": {
+  "gain": 2.2,
+  "first_seen": "2026-12-30T12:29+05:30"
+ },
  "krn-heat-exchanger-ipo": {
   "gain": 118.18,
   "first_seen": "2026-12-12T10:22+05:30"
@@ -903,6 +907,11 @@
  "nephrocare-health-ipo": {
   "gain": 6.52,
   "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "neptune-holidays-ipo": {
+  "gain": 0.0,
+  "first_seen": "2026-12-30T12:29+05:30",
+  "source": "chittorgarh"
  },
  "nityas-gems-jewellery-ipo": {
   "gain": 6.67,
@@ -1100,6 +1109,10 @@
   "gain": 0.0,
   "first_seen": "2026-12-12T10:22+05:30"
  },
+ "sagar-defence-engineering-ipo": {
+  "gain": 7.14,
+  "first_seen": "2026-12-30T12:29+05:30"
+ },
  "sagility-india-ipo": {
   "gain": 3.53,
   "first_seen": "2026-12-12T10:22+05:30"
@@ -1280,6 +1293,10 @@
  "sunshine-pictures-ipo": {
   "gain": 9.97,
   "first_seen": "2026-12-12T10:22+05:30"
+ },
+ "supreet-chemicals-ipo": {
+  "gain": 7.75,
+  "first_seen": "2026-12-30T12:29+05:30"
  },
  "suraksha-diagnostic-ipo": {
   "gain": -0.68,
