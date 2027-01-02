@@ -35,7 +35,8 @@ def _status_from_dates(row, today=None):
             x = datetime.strptime(f"{t}-{today.year}", "%d-%b-%Y").date()
         except (TypeError, ValueError):
             return None
-        return x.replace(year=x.year - 1) if (x - today).days > 200 else x
+        gap = (x - today).days
+        return x.replace(year=x.year - 1) if gap > 200 else x.replace(year=x.year + 1) if gap < -200 else x
 
     o, c, ls = d(row["open"]), d(row["close"]), d(row["listing"])
     if o and today < o:
@@ -111,18 +112,26 @@ def _any_gmp(rows):
     return not live or any(r.get("gmp_pct") is not None for r in live)
 
 
+def _ipo_link(href):
+    """(slug, id) from '/gmp/<slug>/<id>/'. The first part is not fixed: it became '/ipo/' on 29 Dec 2026."""
+    m = re.match(r"/[^/]+/([^/]+)/(\d+)/", href or "")
+    return m.groups() if m else None
+
+
 def _investorgain_list(include_sme):
-    out = []
+    out, read = [], 0
     for r in _report_rows(get(f"{IG}/report/ipo-gmp-live/331/", ttl=1800)):
         cell = BeautifulSoup(r.get("Name") or "", "html.parser")
-        a = cell.find("a", href=re.compile(r"^/gmp/[^/]+/\d+/"))
-        if not a:
+        a = cell.find("a")
+        link = _ipo_link(a.get("href") if a else None) or _ipo_link(r.get("~urlrewrite_folder_name"))
+        if not a or not link:
             continue
+        read += 1
         badges = [b.get_text(strip=True) for b in cell.select("span.badge")]
         sme = any("SME" in b for b in badges)
         if sme and not include_sme:
             continue
-        slug, ig_id = re.match(r"/gmp/([^/]+)/(\d+)/", a["href"]).groups()
+        slug, ig_id = link
         status = next((STATUS[b] for b in reversed(badges) if b in STATUS), "")
         listing_price = listing_gain = None
         text = cell.get_text(" ", strip=True)
@@ -148,6 +157,8 @@ def _investorgain_list(include_sme):
         ))
         if out[-1]["status"] == "Unknown":
             out[-1]["status"] = _status_from_dates(out[-1])
+    if not read:    # the report always lists recent IPOs, so none means we can no longer read it
+        raise ValueError("investorgain live report: no IPO could be read (page layout changed?)")
     return out
 
 
@@ -174,13 +185,14 @@ def _ipp_date(t):
 
 def backup_gmp():
     """Current and recent IPOs from ipopremium.in. Its 'unlisted price' is issue price plus GMP; when it
-    equals the issue price we treat the IPO as not quoted, as the main source does."""
+    equals the issue price we treat the IPO as not quoted, as the main source does. By 2 Jan 2027 the site had
+    dropped that column, so for now this gives names, dates and prices but no GMP."""
     soup = BeautifulSoup(get(IPP, ttl=1800), "html.parser")
     out = []
     for tb in soup.find_all("table"):
         rows = tb.find_all("tr")
         head = [c.get_text(" ", strip=True) for c in rows[0].find_all(["th", "td"])] if rows else []
-        if "Company Name" not in head or not any("Unlisted" in h for h in head):
+        if "Company Name" not in head or len(rows) < 2:
             continue
         col = {h.split(" (")[0]: i for i, h in enumerate(head)}
         for tr in rows[1:]:
@@ -190,7 +202,7 @@ def backup_gmp():
             name = c[col["Company Name"]]
             band = re.findall(r"[\d.]+", c[col["Price Band"]].replace(",", ""))
             price = float(band[-1]) if band else None
-            unlisted = num(c[col["Unlisted Price"]])
+            unlisted = num(c[col["Unlisted Price"]]) if "Unlisted Price" in col else None
             gmp = round(unlisted - price, 2) if unlisted is not None and price and unlisted != price else None
             out.append(dict(name=re.sub(r"\s*\(.*$", "", name).replace(" Ltd.", "").replace(" Ltd", "").strip(),
                             key=_key(name), sme=c[col["Type"]].upper() == "SME", price=price, gmp=gmp,

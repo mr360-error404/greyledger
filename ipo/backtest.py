@@ -19,7 +19,7 @@ from . import fetch, market, num, scoring
 
 DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "backtest_data.json")
 LISTINGS = os.path.join(os.path.dirname(DATA), "listing_history.json")  # GMP and result only, incl. SME
-YEARS = (2024, 2025, 2026)
+YEARS = tuple(range(2024, datetime.now().year + 1))
 LONG_TERM_MIN_DAYS = 180  # too early to judge a long-term call before this
 
 
@@ -37,10 +37,10 @@ def history(years=YEARS, kind="ipo"):
     for y in years:
         html = fetch.get(f"{market.IG}/report/ipo-gmp-performance-tracker/377/{kind}/?year={y}", ttl=86400)
         for r in market._report_rows(html):
-            m = re.match(r"/gmp/([^/]+)/(\d+)/", r.get("~URLRewrite_Folder_Name") or "")
-            if not m:
+            link = market._ipo_link(r.get("~URLRewrite_Folder_Name"))
+            if not link:
                 continue
-            slug, ig_id = m.groups()
+            slug, ig_id = link
             try:
                 listed = datetime.strptime(r.get("Listing Dt", ""), "%d-%b-%y").date().isoformat()
             except ValueError:

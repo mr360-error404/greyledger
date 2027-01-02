@@ -367,3 +367,41 @@ class OutageTests(unittest.TestCase):
         self.assertEqual((row["logged_at"], row["direction_ok"], row["inside"]), (good["logged_at"], True, True))
         after = dict(bad, logged_at="2026-12-19T13:00:00+05:30")
         self.assertEqual(ledger.scored([good, after], {"a": 30.71})[0]["logged_at"], after["logged_at"])
+
+
+class UnreadableListTests(unittest.TestCase):
+    """29 Dec 2026: IPO links changed from /gmp/ to /ipo/, every row was skipped and the site showed 0 live IPOs."""
+
+    def test_link_prefix_can_change(self):
+        t = LiveReportTests()
+        for prefix in ("/gmp/", "/ipo/", "/anything/"):
+            r = t.read(Name=t.row()["Name"].replace("/gmp/", prefix))
+            self.assertEqual((r["slug"], r["ig_id"], r["gmp_pct"]), ("atomberg-technologies-ipo", "2101", 38.98))
+
+    def test_no_readable_row_is_an_error_not_an_empty_list(self):
+        from ipo import market
+        page = LiveReportTests.page(LiveReportTests().row(Name="Atomberg"))
+        with patch.object(market, "get", return_value=page), self.assertRaises(ValueError):
+            market.list_ipos(include_sme=True)
+
+    def test_backup_without_price_column_still_gives_the_list(self):
+        import re
+        from ipo import market
+        page = re.sub(r"<th>Unlisted.*?</th>", "", IPP_PAGE).replace("<td>176.5</td>", "").replace("<td>50</td>", "")
+        with patch.object(market, "get", return_value=page):
+            b = market.backup_gmp()[0]
+        self.assertEqual((b["price"], b["gmp_pct"], b["listing"]), (127.0, None, "18-Dec"))
+
+    def test_empty_snapshot_is_never_saved(self):
+        from web import snapshot
+        with patch.object(snapshot.pipeline, "all_ipos", return_value=[]), \
+                patch("builtins.open") as opened, self.assertRaises(RuntimeError):
+            snapshot.build(progress=lambda _: None)
+        opened.assert_not_called()
+
+    def test_dates_across_new_year(self):
+        from ipo import market
+        row = dict(open="28-Dec", close="30-Dec", listing="4-Jan")
+        for day, want in ((date(2026, 12, 29), "Open"), (date(2026, 12, 31), "Allotted"),
+                          (date(2027, 1, 2), "Allotted"), (date(2027, 1, 5), "Listed")):
+            self.assertEqual(market._status_from_dates(row, day), want)

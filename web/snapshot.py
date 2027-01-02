@@ -92,6 +92,8 @@ def build(progress=print):
             rows.append(compact(pipeline.analyze(ipo, include_social=True, transcripts=False)))
         except Exception as e:
             progress(f"   failed: {type(e).__name__}: {e}")
+    if not rows:    # an empty page is almost certainly a broken reader: keep the last good one and fail loudly
+        raise RuntimeError("no live IPO could be read; the previous snapshot is kept")
     out = dict(built=datetime.now(IST).isoformat(timespec="minutes"), ipos=rows, track=track_data())
     from web.static_site import update_archive
     update_archive(rows)  # IPO pages stay on the public site after listing
