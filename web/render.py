@@ -666,16 +666,19 @@ def method(bt):
     <li><b>Sharper odds, wider SME ranges.</b> From 15 December 2026, IPOs with a weak or negative grey market price get
     a lower chance of a gain, and SME IPOs get a wider range of their own, never above +90%, the most an SME has been
     allowed to list at since July 2024. Earlier predictions are left as they were.</li>
-    <li><b>A two-day gap.</b> From 17 December 2026 (11:00 IST) to 19 December (12:00 IST) our main grey market source
+    <li><b>Two gaps.</b> From 17 December 2026 (11:00 IST) to 19 December (12:00 IST) our main grey market source
     changed its page and the readings saved in that window had no price and no listing date. They stay in the record
-    but are not scored; each IPO is judged on its last good call before listing. A backup source now covers such gaps.</li>
+    but are not scored. From 29 December 2026 (about 10:15 IST) to 2 January 2027 (about 12:10 IST) the source changed
+    again and nothing was saved. In both cases each IPO is judged on its last good call before listing, which can be a
+    day or more older than usual. If the source stops giving prices, the site shows the last saved price, with its
+    date, for up to three days.</li>
     <li>2024–26 was mostly a rising market. A long slump could behave differently.</li>
     <li>The grey market is unofficial and can be pushed around, especially for small SME issues.</li>
     <li>Older IPOs lack the institution / retail subscription split, so that part is tested on fewer cases.</li>
     <li>Public mood is read automatically from news and posts, so it can misread sarcasm or slang. It counts for little.</li>
   </ul>
   <h2>Data</h2>
-  <p>Grey market and subscription from investorgain and chittorgarh (grey market backup: ipopremium); company financials and broker reviews from chittorgarh;
+  <p>Grey market and subscription from investorgain and chittorgarh (backup for the IPO list: ipopremium); company financials and broker reviews from chittorgarh;
   news from Google News; videos and transcripts from YouTube; posts from Reddit, X and Instagram. All public.
   The scraped history is not republished; only the results above are.</p>
 </div></section>
